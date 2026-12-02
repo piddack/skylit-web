@@ -546,39 +546,6 @@
       color: var(--text-primary);
     }
 
-    .email-row {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-
-    .email-link {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .email-link:hover {
-      text-decoration: underline;
-    }
-
-    .copy-btn {
-      border: 1px solid var(--border);
-      background: #F8FAFC;
-      color: var(--text-body);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.28rem 0.65rem;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .copy-btn:hover {
-      background: #E2E8F0;
-      color: var(--text-primary);
-    }
-
     /* 푸터 */
     footer {
       border-top: 1px solid var(--border);
@@ -669,7 +636,6 @@
           <a href="#platforms" data-i18n="navPlatforms">플랫폼</a>
           <a href="#business" data-i18n="navBusiness">주요 사업</a>
           <a href="#overview" data-i18n="navOverview">기업 개요</a>
-          <a href="#contact" data-i18n="navContact">문의</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language Selector">
           <button type="button" class="lang-btn active" id="btn-ko" onclick="setLang('ko')">한국어</button>
@@ -789,21 +755,12 @@
               <td data-i18n="tdEst">2026년</td>
             </tr>
             <tr>
-              <th data-i18n="thFocus">주요 사업</th>
-              <td data-i18n="tdFocus">법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석</td>
-            </tr>
-            <tr>
               <th data-i18n="thLoc">소재지</th>
               <td data-i18n="tdLoc">서울특별시 강남구</td>
             </tr>
-            <tr id="contact">
-              <th data-i18n="thEmail">문의 이메일</th>
-              <td>
-                <div class="email-row">
-                  <a href="mailto:skylit.be@gmail.com" class="email-link">skylit.be@gmail.com</a>
-                  <button type="button" class="copy-btn" id="copy-btn" onclick="copyEmail()">복사</button>
-                </div>
-              </td>
+            <tr>
+              <th data-i18n="thFocus">주요 사업 영역</th>
+              <td data-i18n="tdFocus">법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석</td>
             </tr>
           </table>
         </div>
@@ -853,7 +810,6 @@
         navPlatforms: "플랫폼",
         navBusiness: "주요 사업",
         navOverview: "기업 개요",
-        navContact: "문의",
         heroEyebrow: "Corporate Asset Management & Strategic Investment",
         heroTitle: "데이터와 원칙 기반의<br />지속 가능한 자산 운용",
         heroDesc: "유한회사 스카이릿(Skylit)은 체계적인 리스크 관리와 정량적 분석을 바탕으로 장기적 가치 창출과 안정적인 현금 흐름을 추구하는 자산운용 및 투자 전문 법인입니다.",
@@ -883,13 +839,10 @@
         tdCeo: "곽동우 (Eric Kwak)",
         thEst: "설립연도",
         tdEst: "2026년",
-        thFocus: "주요 사업",
-        tdFocus: "법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석",
         thLoc: "소재지",
         tdLoc: "서울특별시 강남구",
-        thEmail: "문의 이메일",
-        copyLabel: "복사",
-        copiedLabel: "복사됨",
+        thFocus: "주요 사업 영역",
+        tdFocus: "법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석",
         footerLeft: "<strong>유한회사 스카이릿 (Skylit)</strong> · 대표이사 곽동우",
         modalEyebrow: "Access Verification",
         modalDesc: "해당 자료를 열람하려면 비밀번호를 입력해 주세요.",
@@ -904,7 +857,6 @@
         navPlatforms: "Platforms",
         navBusiness: "Business",
         navOverview: "Overview",
-        navContact: "Contact",
         heroEyebrow: "Corporate Asset Management & Strategic Investment",
         heroTitle: "Disciplined Asset Management<br />Driven by Data and Principles",
         heroDesc: "Skylit is a private investment and asset management firm dedicated to long-term capital appreciation and sustainable cash flow through systematic risk control and quantitative research.",
@@ -934,13 +886,10 @@
         tdCeo: "Eric Kwak (Dongwoo Kwak)",
         thEst: "Established",
         tdEst: "2026",
-        thFocus: "Core Focus",
-        tdFocus: "Corporate Asset Management, Global Equity & ETF Investment, Quantitative Analytics",
         thLoc: "Location",
         tdLoc: "Gangnam-gu, Seoul, Republic of Korea",
-        thEmail: "Contact Email",
-        copyLabel: "Copy",
-        copiedLabel: "Copied",
+        thFocus: "Core Business",
+        tdFocus: "Corporate Asset Management, Global Equity & ETF Investment, Quantitative Analytics",
         footerLeft: "<strong>Skylit</strong> · CEO Eric Kwak (Dongwoo Kwak)",
         modalEyebrow: "Access Verification",
         modalDesc: "Please enter the passcode to open this resource.",
@@ -969,7 +918,6 @@
       });
 
       document.getElementById("pw-input").placeholder = translations[lang].pwPlaceholder;
-      document.getElementById("copy-btn").textContent = translations[lang].copyLabel;
     }
 
     function openPasswordModal(title, url) {
@@ -1016,20 +964,6 @@
         closePasswordModal();
       }
     });
-
-    function copyEmail() {
-      const email = "skylit.be@gmail.com";
-      const btn = document.getElementById("copy-btn");
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(() => {
-          btn.textContent = translations[currentLang].copiedLabel;
-          setTimeout(() => {
-            btn.textContent = translations[currentLang].copyLabel;
-          }, 1800);
-        });
-      }
-    }
   </script>
 </body>
 </html>
