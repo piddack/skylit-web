@@ -19,6 +19,8 @@
       --accent-soft: #EFF6FF;
       --hero-accent: #93C5FD;
       --border: #E2E8F0;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
       --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
       --shadow-hero: 0 14px 30px -8px rgba(15, 23, 42, 0.18);
@@ -48,6 +50,10 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
     }
 
     .container {
@@ -261,6 +267,8 @@
     }
 
     .platform-card {
+      width: 100%;
+      text-align: left;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -269,6 +277,7 @@
       border-radius: var(--radius-md);
       padding: 1.85rem;
       box-shadow: var(--shadow-sm);
+      cursor: pointer;
       transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -335,6 +344,125 @@
 
     .platform-card:hover .platform-cta {
       text-decoration: underline;
+    }
+
+    /* 비밀번호 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-hero);
+    }
+
+    .modal-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+      word-break: keep-all;
+    }
+
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+      word-break: keep-all;
+    }
+
+    .pw-input {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      font-size: 1rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+      outline: none;
+    }
+
+    .pw-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .pw-error {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 0.5rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+    }
+
+    .pw-error.show {
+      display: block;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 0.35rem;
+    }
+
+    .btn-cancel {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-cancel:hover {
+      background: #F1F5F9;
+    }
+
+    .btn-confirm {
+      border: none;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-confirm:hover {
+      background: #1E293B;
     }
 
     /* 사업 영역 카드 (3열) */
@@ -567,51 +695,49 @@
         </div>
       </section>
 
-      <!-- 플랫폼 및 리포트 링크 (2개) -->
+      <!-- 플랫폼 및 리포트 링크 (비밀번호 1122 확인 후 이동) -->
       <section id="platforms">
         <div class="section-label">Intelligence &amp; Research</div>
         <h2 class="section-title" data-i18n="platformsTitle">분석 플랫폼 및 리포트</h2>
         <p class="section-sub" data-i18n="platformsSub">
-          스카이릿의 시장 데이터 분석 대시보드와 AI 기반 종목·시황 리포트를 확인하실 수 있습니다.
+          스카이릿의 시장 데이터 분석 대시보드와 AI 기반 종목·시황 리포트를 확인하실 수 있습니다. (접속 비밀번호 입력 필요)
         </p>
         <div class="platforms-grid">
-          <a
-            href="https://skylit-stock-intelligence-kmokanfihxrkepqgbvjkbk.streamlit.app/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
             class="platform-card"
+            onclick="openPasswordModal('Skylit Stock Intelligence', 'https://skylit-stock-intelligence-kmokanfihxrkepqgbvjkbk.streamlit.app/')"
           >
             <div>
               <div class="platform-top">
                 <span class="platform-badge" data-i18n="badgeIntel">ANALYTICS APP</span>
-                <span class="platform-tag" data-i18n="tagIntel">데이터 대시보드</span>
+                <span class="platform-tag" data-i18n="tagIntel">🔒 비밀번호 보호</span>
               </div>
               <h3 class="platform-title">Skylit Stock Intelligence</h3>
               <p class="platform-desc" data-i18n="descIntel">
                 주요 종목 및 시장 지표를 다각도로 살펴볼 수 있는 스카이릿의 인터랙티브 주식 인텔리전스 웹 앱입니다.
               </p>
             </div>
-            <span class="platform-cta" data-i18n="openIntel">Skylit Stock Intelligence 바로가기 ↗</span>
-          </a>
+            <span class="platform-cta" data-i18n="openIntel">비밀번호 입력 후 열기 ↗</span>
+          </button>
 
-          <a
-            href="https://claude.ai/artifact/T3oac6Q7SmCTMU7cCCVHJR"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
             class="platform-card"
+            onclick="openPasswordModal('Skylit Stock AI Report', 'https://claude.ai/artifact/T3oac6Q7SmCTMU7cCCVHJR')"
           >
             <div>
               <div class="platform-top">
                 <span class="platform-badge ai" data-i18n="badgeAi">AI REPORT</span>
-                <span class="platform-tag" data-i18n="tagAi">심층 분석 리포트</span>
+                <span class="platform-tag" data-i18n="tagAi">🔒 비밀번호 보호</span>
               </div>
               <h3 class="platform-title">Skylit Stock AI Report</h3>
               <p class="platform-desc" data-i18n="descAi">
                 핵심 시장 변수와 종목 인사이트를 구조화해 정리한 스카이릿의 AI 기반 투자 분석 리포트입니다.
               </p>
             </div>
-            <span class="platform-cta" data-i18n="openAi">Skylit Stock AI Report 열기 ↗</span>
-          </a>
+            <span class="platform-cta" data-i18n="openAi">비밀번호 입력 후 열기 ↗</span>
+          </button>
         </div>
       </section>
 
@@ -692,7 +818,34 @@
     </div>
   </footer>
 
+  <!-- 비밀번호 확인 모달 -->
+  <div class="modal-backdrop" id="pw-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-eyebrow" data-i18n="modalEyebrow">Access Verification</div>
+      <h3 class="modal-title" id="modal-title">접속 비밀번호 입력</h3>
+      <p class="modal-desc" id="modal-desc" data-i18n="modalDesc">해당 자료를 열람하려면 비밀번호를 입력해 주세요.</p>
+      <form id="pw-form" onsubmit="verifyPassword(event)">
+        <input
+          type="password"
+          id="pw-input"
+          class="pw-input"
+          placeholder="비밀번호 입력"
+          autocomplete="off"
+          inputmode="numeric"
+        />
+        <div class="pw-error" id="pw-error" data-i18n="pwError">비밀번호가 올바르지 않습니다. 다시 입력해 주세요.</div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closePasswordModal()" data-i18n="btnCancel">취소</button>
+          <button type="submit" class="btn-confirm" data-i18n="btnConfirm">확인</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
+    const ACCESS_CODE = "1122";
+    let pendingTarget = null;
+
     const translations = {
       ko: {
         docTitle: "유한회사 스카이릿 | Skylit",
@@ -707,15 +860,15 @@
         ctaPlatforms: "리서치·분석 도구 보기",
         ctaMail: "이메일 문의하기",
         platformsTitle: "분석 플랫폼 및 리포트",
-        platformsSub: "스카이릿의 시장 데이터 분석 대시보드와 AI 기반 종목·시황 리포트를 확인하실 수 있습니다.",
+        platformsSub: "스카이릿의 시장 데이터 분석 대시보드와 AI 기반 종목·시황 리포트를 확인하실 수 있습니다. (접속 비밀번호 입력 필요)",
         badgeIntel: "ANALYTICS APP",
-        tagIntel: "데이터 대시보드",
+        tagIntel: "🔒 비밀번호 보호",
         descIntel: "주요 종목 및 시장 지표를 다각도로 살펴볼 수 있는 스카이릿의 인터랙티브 주식 인텔리전스 웹 앱입니다.",
-        openIntel: "Skylit Stock Intelligence 바로가기 ↗",
+        openIntel: "비밀번호 입력 후 열기 ↗",
         badgeAi: "AI REPORT",
-        tagAi: "심층 분석 리포트",
+        tagAi: "🔒 비밀번호 보호",
         descAi: "핵심 시장 변수와 종목 인사이트를 구조화해 정리한 스카이릿의 AI 기반 투자 분석 리포트입니다.",
-        openAi: "Skylit Stock AI Report 열기 ↗",
+        openAi: "비밀번호 입력 후 열기 ↗",
         businessTitle: "주요 사업 영역",
         card1Title: "법인 자산 운용",
         card1Desc: "국내외 상장지수펀드(ETF) 및 우량 자산을 중심으로 현금 흐름과 자본 성장의 균형을 맞춘 포트폴리오를 운용합니다.",
@@ -737,7 +890,13 @@
         thEmail: "문의 이메일",
         copyLabel: "복사",
         copiedLabel: "복사됨",
-        footerLeft: "<strong>유한회사 스카이릿 (Skylit)</strong> · 대표이사 곽동우"
+        footerLeft: "<strong>유한회사 스카이릿 (Skylit)</strong> · 대표이사 곽동우",
+        modalEyebrow: "Access Verification",
+        modalDesc: "해당 자료를 열람하려면 비밀번호를 입력해 주세요.",
+        pwPlaceholder: "비밀번호 입력",
+        pwError: "비밀번호가 올바르지 않습니다. 다시 입력해 주세요.",
+        btnCancel: "취소",
+        btnConfirm: "확인"
       },
       en: {
         docTitle: "Skylit | Corporate Asset Management & Investment",
@@ -752,15 +911,15 @@
         ctaPlatforms: "Explore Tools & Reports",
         ctaMail: "Contact via Email",
         platformsTitle: "Intelligence & Research",
-        platformsSub: "Access Skylit's interactive equity analytics platform and AI-powered market & stock report.",
+        platformsSub: "Access Skylit's interactive equity analytics platform and AI-powered market & stock report. (Passcode required)",
         badgeIntel: "ANALYTICS APP",
-        tagIntel: "Interactive Dashboard",
+        tagIntel: "🔒 Passcode Protected",
         descIntel: "Skylit's web application for exploring equities and market indicators through structured visual analytics.",
-        openIntel: "Open Skylit Stock Intelligence ↗",
+        openIntel: "Enter Passcode & Open ↗",
         badgeAi: "AI REPORT",
-        tagAi: "Structured Research",
+        tagAi: "🔒 Passcode Protected",
         descAi: "Skylit's AI-assisted equity analysis report synthesizing key market drivers and investment insights.",
-        openAi: "Open Skylit Stock AI Report ↗",
+        openAi: "Enter Passcode & Open ↗",
         businessTitle: "What We Do",
         card1Title: "Corporate Asset Management",
         card1Desc: "Managing balanced portfolios across domestic and global equities and ETFs to achieve steady cash flow and capital growth.",
@@ -782,7 +941,13 @@
         thEmail: "Contact Email",
         copyLabel: "Copy",
         copiedLabel: "Copied",
-        footerLeft: "<strong>Skylit</strong> · CEO Eric Kwak (Dongwoo Kwak)"
+        footerLeft: "<strong>Skylit</strong> · CEO Eric Kwak (Dongwoo Kwak)",
+        modalEyebrow: "Access Verification",
+        modalDesc: "Please enter the passcode to open this resource.",
+        pwPlaceholder: "Enter passcode",
+        pwError: "Incorrect passcode. Please try again.",
+        btnCancel: "Cancel",
+        btnConfirm: "Confirm"
       }
     };
 
@@ -803,8 +968,54 @@
         }
       });
 
+      document.getElementById("pw-input").placeholder = translations[lang].pwPlaceholder;
       document.getElementById("copy-btn").textContent = translations[lang].copyLabel;
     }
+
+    function openPasswordModal(title, url) {
+      pendingTarget = { title, url };
+      document.getElementById("modal-title").textContent = title;
+      const input = document.getElementById("pw-input");
+      const errorEl = document.getElementById("pw-error");
+      input.value = "";
+      errorEl.classList.remove("show");
+      document.getElementById("pw-modal").classList.add("open");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closePasswordModal() {
+      pendingTarget = null;
+      document.getElementById("pw-modal").classList.remove("open");
+      document.getElementById("pw-error").classList.remove("show");
+    }
+
+    function verifyPassword(event) {
+      event.preventDefault();
+      const input = document.getElementById("pw-input");
+      const errorEl = document.getElementById("pw-error");
+
+      if (input.value.trim() === ACCESS_CODE && pendingTarget) {
+        const targetUrl = pendingTarget.url;
+        closePasswordModal();
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+      } else {
+        errorEl.classList.add("show");
+        input.focus();
+        input.select();
+      }
+    }
+
+    document.getElementById("pw-modal").addEventListener("click", function (e) {
+      if (e.target === this) {
+        closePasswordModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.getElementById("pw-modal").classList.contains("open")) {
+        closePasswordModal();
+      }
+    });
 
     function copyEmail() {
       const email = "skylit.be@gmail.com";
