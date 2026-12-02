@@ -3,30 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>유한회사 스카이릿 | Skylit</title>
-  <meta name="description" content="유한회사 스카이릿(Skylit) — 데이터와 원칙 기반의 지속 가능한 자산 운용 및 전략적 투자 법인" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <title>유한회사 스카이릿 | SKYLIT Ltd</title>
   <style>
     :root {
-      --bg-page: #F8FAFC;
-      --bg-card: #FFFFFF;
-      --bg-hero: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-      --text-primary: #0F172A;
-      --text-body: #334155;
-      --text-muted: #64748B;
-      --accent: #2563EB;
-      --accent-soft: #EFF6FF;
-      --hero-accent: #93C5FD;
-      --border: #E2E8F0;
-      --danger: #DC2626;
-      --danger-soft: #FEF2F2;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
-      --shadow-hero: 0 14px 30px -8px rgba(15, 23, 42, 0.18);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --max-width: 1080px;
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #334155;
     }
 
     * {
@@ -35,74 +22,48 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-body);
-      line-height: 1.65;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-    }
-
-    .container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* 헤더 */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(248, 250, 252, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
-      max-width: var(--max-width);
+    .nav-container {
+      max-width: 1100px;
       margin: 0 auto;
       padding: 1rem 1.5rem;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      align-items: center;
     }
 
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .brand-mark {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
-    .brand-kor {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-muted);
+    .logo span {
+      color: var(--accent);
     }
 
-    .nav-right {
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 1.5rem;
@@ -110,860 +71,610 @@
 
     .nav-links {
       display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      font-size: 0.92rem;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
       font-weight: 500;
-      color: var(--text-body);
+      transition: color 0.2s;
     }
 
     .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      border-radius: 8px;
-      padding: 2px;
+      color: var(--text-primary);
     }
 
     .lang-btn {
-      border: none;
       background: transparent;
-      padding: 0.35rem 0.65rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.35rem 0.75rem;
       border-radius: 6px;
+      font-size: 0.85rem;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.2s;
     }
 
-    .lang-btn.active {
-      background: var(--text-primary);
-      color: #FFFFFF;
+    .lang-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    /* 메인 영역 */
-    main {
-      padding: 2.5rem 0 4rem;
-    }
-
-    /* 히어로 섹션 */
     .hero {
-      background: var(--bg-hero);
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 3.75rem 3.25rem;
-      box-shadow: var(--shadow-hero);
-      margin-bottom: 3.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 1.5rem 5rem;
+      text-align: center;
     }
 
-    .hero-eyebrow {
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--hero-accent);
-      margin-bottom: 1rem;
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
     }
 
-    .hero-title {
-      font-size: 2.35rem;
-      font-weight: 700;
-      line-height: 1.28;
-      letter-spacing: -0.025em;
-      margin-bottom: 1.2rem;
-      word-break: keep-all;
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
     }
 
-    .hero-desc {
-      font-size: 1.05rem;
-      line-height: 1.72;
-      color: #CBD5E1;
-      max-width: 720px;
-      margin-bottom: 2rem;
-      word-break: keep-all;
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
     }
 
-    .hero-actions {
+    .hero-buttons {
       display: flex;
+      justify-content: center;
+      gap: 1rem;
       flex-wrap: wrap;
-      gap: 0.85rem;
     }
 
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: #FFFFFF;
-      color: var(--text-primary);
-      font-weight: 600;
-      font-size: 0.94rem;
-      padding: 0.78rem 1.35rem;
-      border-radius: 9px;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      background-color: var(--accent);
+      color: #0b1120;
+      font-weight: 700;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.2s, transform 0.15s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
     }
 
     .btn-primary:hover {
-      background: #F1F5F9;
+      background-color: var(--accent-hover);
+      color: #ffffff;
       transform: translateY(-1px);
     }
 
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-      font-weight: 500;
-      font-size: 0.94rem;
-      padding: 0.78rem 1.3rem;
-      border-radius: 9px;
-      transition: background-color 0.15s ease;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.15s;
+      font-size: 1rem;
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    /* 섹션 공통 */
-    section {
-      margin-bottom: 3.5rem;
-    }
-
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.4rem;
-    }
-
-    .section-title {
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.65rem;
-      word-break: keep-all;
-    }
-
-    .section-sub {
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      margin-bottom: 1.75rem;
-      word-break: keep-all;
-    }
-
-    /* 플랫폼 / 링크 카드 (2열) */
-    .platforms-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.35rem;
-    }
-
-    .platform-card {
-      width: 100%;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.85rem;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .platform-card:hover {
       border-color: var(--accent);
-      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
       transform: translateY(-2px);
     }
 
-    .platform-top {
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .platform-card {
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .platform-badge {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.26rem 0.65rem;
-      border-radius: 999px;
-    }
-
-    .platform-badge.ai {
-      color: #0F766E;
-      background: #F0FDFA;
+      gap: 1.5rem;
     }
 
     .platform-tag {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .platform-title {
-      font-size: 1.25rem;
+      display: inline-block;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .platform-card h3 {
+      font-size: 1.35rem;
       margin-bottom: 0.6rem;
-      word-break: keep-all;
     }
 
-    .platform-desc {
-      font-size: 0.94rem;
-      color: var(--text-body);
-      line-height: 1.66;
-      margin-bottom: 1.5rem;
-      word-break: keep-all;
+    .platform-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
     }
 
-    .platform-cta {
+    .platform-link-btn {
+      align-self: flex-start;
+      background-color: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--accent);
     }
 
-    .platform-card:hover .platform-cta {
-      text-decoration: underline;
+    .platform-link-btn:hover {
+      background-color: var(--accent);
+      color: #0b1120;
     }
 
-    /* 비밀번호 모달 */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 1.1rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .info-table tr:last-child th,
+    .info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .info-table th {
+      width: 28%;
+      color: var(--text-secondary);
+      font-weight: 600;
+      background-color: rgba(15, 23, 42, 0.5);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    /* Password Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(4px);
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
+      z-index: 999;
       padding: 1rem;
     }
 
-    .modal-backdrop.open {
+    .modal-backdrop.active {
       display: flex;
     }
 
     .modal-box {
-      width: 100%;
-      max-width: 400px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-hero);
-    }
-
-    .modal-eyebrow {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
-
-    .modal-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.45rem;
-      word-break: keep-all;
-    }
-
-    .modal-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1.15rem;
-      word-break: keep-all;
-    }
-
-    .pw-input {
+      border-radius: 14px;
       width: 100%;
-      padding: 0.75rem 0.9rem;
-      font-size: 1rem;
-      border: 1px solid #CBD5E1;
+      max-width: 400px;
+      padding: 1.75rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-box p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
       border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
       color: var(--text-primary);
-      margin-bottom: 0.65rem;
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
       outline: none;
     }
 
-    .pw-input:focus {
+    .modal-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
-    .pw-error {
-      display: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--danger);
-      background: var(--danger-soft);
-      padding: 0.5rem 0.7rem;
-      border-radius: 6px;
-      margin-bottom: 0.85rem;
-    }
-
-    .pw-error.show {
-      display: block;
+    .modal-error {
+      color: #f87171;
+      font-size: 0.85rem;
+      min-height: 1.2rem;
+      margin-bottom: 0.75rem;
     }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 0.6rem;
-      margin-top: 0.35rem;
     }
 
     .btn-cancel {
+      background: transparent;
       border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--text-body);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0.65rem 1rem;
+      color: var(--text-secondary);
+      padding: 0.6rem 1.1rem;
       border-radius: 8px;
       cursor: pointer;
+      font-size: 0.9rem;
     }
 
     .btn-cancel:hover {
-      background: #F1F5F9;
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
     }
 
     .btn-confirm {
+      background: var(--accent);
       border: none;
-      background: var(--text-primary);
-      color: #FFFFFF;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0.65rem 1.15rem;
+      color: #0b1120;
+      font-weight: 700;
+      padding: 0.6rem 1.25rem;
       border-radius: 8px;
       cursor: pointer;
+      font-size: 0.9rem;
     }
 
     .btn-confirm:hover {
-      background: #1E293B;
-    }
-
-    /* 사업 영역 카드 (3열) */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-num {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.22rem 0.55rem;
-      border-radius: 6px;
-      margin-bottom: 0.9rem;
-    }
-
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.65rem;
-      word-break: keep-all;
-    }
-
-    .card-text {
-      font-size: 0.95rem;
-      color: var(--text-body);
-      line-height: 1.68;
-      word-break: keep-all;
-    }
-
-    /* 기업 개요 테이블 */
-    .overview-wrap {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--text-primary);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    table.info-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    table.info-table th,
-    table.info-table td {
-      padding: 1rem 1.35rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
-      word-break: keep-all;
-    }
-
-    table.info-table tr:last-child th,
-    table.info-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    table.info-table th {
-      width: 24%;
-      background: #F8FAFC;
-      color: var(--text-body);
-      font-weight: 600;
-    }
-
-    table.info-table td {
-      color: var(--text-primary);
-    }
-
-    /* 푸터 */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0 2.5rem;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    .footer-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    /* 반응형 */
-    @media (max-width: 860px) {
-      .cards-grid,
-      .platforms-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
+      background: var(--accent-hover);
+      color: #ffffff;
     }
 
     @media (max-width: 640px) {
-      .nav-inner {
-        padding: 0.85rem 1rem;
+      .nav-links {
+        display: none;
       }
-      .container,
-      .footer-inner {
-        padding-left: 1rem;
-        padding-right: 1rem;
-      }
-      .brand-mark {
-        font-size: 1.18rem;
-      }
-      .brand-kor {
-        display: block;
-        width: 100%;
-        font-size: 0.78rem;
-      }
-      main {
-        padding-top: 1.5rem;
-      }
-      .hero {
-        padding: 2.2rem 1.35rem;
-        border-radius: var(--radius-md);
-        margin-bottom: 2.5rem;
-      }
-      .hero-title {
-        font-size: 1.72rem;
-      }
-      .hero-desc {
-        font-size: 0.96rem;
-      }
-      .section-title {
-        font-size: 1.42rem;
-      }
-      .platform-card {
-        padding: 1.4rem;
-      }
-      table.info-table th,
-      table.info-table td {
-        padding: 0.85rem 0.9rem;
-        font-size: 0.9rem;
-      }
-      table.info-table th {
-        width: 31%;
+      .info-table th {
+        width: 36%;
       }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark">SKYLIT</span>
-        <span class="brand-kor" data-i18n="brandKor">유한회사 스카이릿</span>
-      </a>
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#platforms" data-i18n="navPlatforms">플랫폼</a>
-          <a href="#business" data-i18n="navBusiness">주요 사업</a>
-          <a href="#overview" data-i18n="navOverview">기업 개요</a>
+    <div class="nav-container">
+      <a href="#" class="logo">SKYLIT <span>Ltd</span></a>
+      <div class="nav-actions">
+        <nav class="nav-links">
+          <a href="#business" data-ko="사업 영역" data-en="Business">사업 영역</a>
+          <a href="#platforms" data-ko="분석 플랫폼" data-en="Platforms">분석 플랫폼</a>
+          <a href="#overview" data-ko="기업 개요" data-en="Overview">기업 개요</a>
         </nav>
-        <div class="lang-switch" role="group" aria-label="Language Selector">
-          <button type="button" class="lang-btn active" id="btn-ko" onclick="setLang('ko')">한국어</button>
-          <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
-        </div>
+        <button id="langToggle" class="lang-btn" type="button">EN</button>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <div class="container">
-      <!-- 히어로 -->
-      <section class="hero">
-        <div class="hero-eyebrow" data-i18n="heroEyebrow">Corporate Asset Management &amp; Strategic Investment</div>
-        <h1 class="hero-title" data-i18n="heroTitle">데이터와 원칙 기반의<br />지속 가능한 자산 운용</h1>
-        <p class="hero-desc" data-i18n="heroDesc">
-          유한회사 스카이릿(Skylit)은 체계적인 리스크 관리와 정량적 분석을 바탕으로
-          장기적 가치 창출과 안정적인 현금 흐름을 추구하는 자산운용 및 투자 전문 법인입니다.
-        </p>
-        <div class="hero-actions">
-          <a href="#platforms" class="btn-primary" data-i18n="ctaPlatforms">리서치·분석 도구 보기</a>
-          <a href="#business" class="btn-secondary" data-i18n="ctaBusiness">주요 사업 영역</a>
-        </div>
-      </section>
-
-      <!-- 플랫폼 및 리포트 링크 (비밀번호 1122 확인 후 이동) -->
-      <section id="platforms">
-        <div class="section-label">Intelligence &amp; Research</div>
-        <h2 class="section-title" data-i18n="platformsTitle">분석 플랫폼 및 리포트</h2>
-        <p class="section-sub" data-i18n="platformsSub">
-          스카이릿의 시장 데이터 분석 대시보드와 AI 기반 종목·시황 리포트를 확인하실 수 있습니다. (접속 비밀번호 입력 필요)
-        </p>
-        <div class="platforms-grid">
-          <button
-            type="button"
-            class="platform-card"
-            onclick="openPasswordModal('Skylit Stock Intelligence', 'https://skylit-stock-intelligence-kmokanfihxrkepqgbvjkbk.streamlit.app/')"
-          >
-            <div>
-              <div class="platform-top">
-                <span class="platform-badge" data-i18n="badgeIntel">ANALYTICS APP</span>
-                <span class="platform-tag" data-i18n="tagIntel">🔒 비밀번호 보호</span>
-              </div>
-              <h3 class="platform-title">Skylit Stock Intelligence</h3>
-              <p class="platform-desc" data-i18n="descIntel">
-                주요 종목 및 시장 지표를 다각도로 살펴볼 수 있는 스카이릿의 인터랙티브 주식 인텔리전스 웹 앱입니다.
-              </p>
-            </div>
-            <span class="platform-cta" data-i18n="openIntel">비밀번호 입력 후 열기 ↗</span>
-          </button>
-
-          <button
-            type="button"
-            class="platform-card"
-            onclick="openPasswordModal('Skylit Stock AI Report', 'https://claude.ai/artifact/T3oac6Q7SmCTMU7cCCVHJR')"
-          >
-            <div>
-              <div class="platform-top">
-                <span class="platform-badge ai" data-i18n="badgeAi">AI REPORT</span>
-                <span class="platform-tag" data-i18n="tagAi">🔒 비밀번호 보호</span>
-              </div>
-              <h3 class="platform-title">Skylit Stock AI Report</h3>
-              <p class="platform-desc" data-i18n="descAi">
-                핵심 시장 변수와 종목 인사이트를 구조화해 정리한 스카이릿의 AI 기반 투자 분석 리포트입니다.
-              </p>
-            </div>
-            <span class="platform-cta" data-i18n="openAi">비밀번호 입력 후 열기 ↗</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- 주요 사업 -->
-      <section id="business">
-        <div class="section-label">Core Business</div>
-        <h2 class="section-title" data-i18n="businessTitle">주요 사업 영역</h2>
-        <div class="cards-grid">
-          <article class="card">
-            <div class="card-num">01</div>
-            <h3 class="card-title" data-i18n="card1Title">법인 자산 운용</h3>
-            <p class="card-text" data-i18n="card1Desc">
-              국내외 상장지수펀드(ETF) 및 우량 자산을 중심으로 현금 흐름과 자본 성장의 균형을 맞춘 포트폴리오를 운용합니다.
-            </p>
-          </article>
-          <article class="card">
-            <div class="card-num">02</div>
-            <h3 class="card-title" data-i18n="card2Title">정량적 리서치 및 시스템 구축</h3>
-            <p class="card-text" data-i18n="card2Desc">
-              시장 데이터 분석과 자동화된 모니터링 시스템을 통해 객관적이고 일관된 의사결정 체계를 고도화합니다.
-            </p>
-          </article>
-          <article class="card">
-            <div class="card-num">03</div>
-            <h3 class="card-title" data-i18n="card3Title">전략적 투자 및 자문</h3>
-            <p class="card-text" data-i18n="card3Desc">
-              엔터프라이즈 IT·클라우드 산업에 대한 깊은 이해를 바탕으로 유망 기술 기업 및 자산 배분 인사이트를 제공합니다.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- 기업 개요 -->
-      <section id="overview">
-        <div class="section-label">Overview</div>
-        <h2 class="section-title" data-i18n="overviewTitle">기업 개요</h2>
-        <div class="overview-wrap">
-          <table class="info-table">
-            <tr>
-              <th data-i18n="thName">법인명</th>
-              <td data-i18n="tdName">유한회사 스카이릿 (Skylit)</td>
-            </tr>
-            <tr>
-              <th data-i18n="thCeo">대표이사</th>
-              <td data-i18n="tdCeo">곽동우 (Eric Kwak)</td>
-            </tr>
-            <tr>
-              <th data-i18n="thEst">설립연도</th>
-              <td data-i18n="tdEst">2026년</td>
-            </tr>
-            <tr>
-              <th data-i18n="thLoc">소재지</th>
-              <td data-i18n="tdLoc">서울특별시 강남구</td>
-            </tr>
-            <tr>
-              <th data-i18n="thFocus">주요 사업 영역</th>
-              <td data-i18n="tdFocus">법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석</td>
-            </tr>
-          </table>
-        </div>
-      </section>
+  <main>
+    <div class="hero">
+      <div class="badge" data-ko="법인 자산운용 · 국내외 유가증권 투자 · 데이터 기반 시장 분석" data-en="Corporate Asset Management · Global Equities · Data-Driven Market Analytics">
+        법인 자산운용 · 국내외 유가증권 투자 · 데이터 기반 시장 분석
+      </div>
+      <h1 data-ko="데이터 기반 통찰로 설계하는<br />지속 가능한 법인 자산운용" data-en="Sustainable Corporate Asset Management<br />Powered by Data-Driven Insights">
+        데이터 기반 통찰로 설계하는<br />지속 가능한 법인 자산운용
+      </h1>
+      <p data-ko="유한회사 스카이릿(SKYLIT Ltd)은 정량적 시장 분석과 체계적인 리스크 관리를 바탕으로 국내외 유가증권 투자 및 법인 자산을 운용하는 투자 전문 법인입니다." data-en="SKYLIT Ltd is a corporate investment firm specializing in domestic and global equity investments and corporate asset management through quantitative market analytics and disciplined risk management.">
+        유한회사 스카이릿(SKYLIT Ltd)은 정량적 시장 분석과 체계적인 리스크 관리를 바탕으로 국내외 유가증권 투자 및 법인 자산을 운용하는 투자 전문 법인입니다.
+      </p>
+      <div class="hero-buttons">
+        <a href="#business" class="btn-primary" data-ko="주요 사업 영역 보기" data-en="Explore Core Business">주요 사업 영역 보기</a>
+        <a href="#platforms" class="btn-secondary" data-ko="내부 분석 시스템" data-en="Analytics Platforms">내부 분석 시스템</a>
+      </div>
     </div>
+
+    <section id="business">
+      <div class="section-header">
+        <h2 data-ko="주요 사업 영역" data-en="Core Business Areas">주요 사업 영역</h2>
+        <p data-ko="유한회사 스카이릿의 핵심 운용 및 분석 역량입니다." data-en="Core investment management and analytical capabilities of SKYLIT Ltd.">
+          유한회사 스카이릿의 핵심 운용 및 분석 역량입니다.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-ko="법인 자산운용" data-en="Corporate Asset Management">법인 자산운용</h3>
+          <p data-ko="중장기 자본 성장과 안정적인 현금흐름 창출을 목표로 법인 고유 자산을 체계적으로 배분하고 운용합니다." data-en="Strategically allocates and manages proprietary corporate capital to achieve long-term appreciation and steady cash flow.">
+            중장기 자본 성장과 안정적인 현금흐름 창출을 목표로 법인 고유 자산을 체계적으로 배분하고 운용합니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-ko="국내외 유가증권 투자" data-en="Domestic & Global Securities">국내외 유가증권 투자</h3>
+          <p data-ko="한국 및 미국 핵심 지수, 우량 성장주, 인컴형 ETF 등 글로벌 유가증권 포트폴리오를 구축·운용합니다." data-en="Builds and manages diversified portfolios across Korean and U.S. benchmark indices, quality growth equities, and income ETFs.">
+            한국 및 미국 핵심 지수, 우량 성장주, 인컴형 ETF 등 글로벌 유가증권 포트폴리오를 구축·운용합니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-ko="데이터 기반 시장 분석" data-en="Data-Driven Market Analytics">데이터 기반 시장 분석</h3>
+          <p data-ko="자체 구축한 퀀트 지표, 실시간 포트폴리오 트래킹, AI 기반 리서치 파이프라인을 통해 의사결정을 고도화합니다." data-en="Enhances investment decisions through proprietary quantitative indicators, real-time portfolio tracking, and AI research pipelines.">
+            자체 구축한 퀀트 지표, 실시간 포트폴리오 트래킹, AI 기반 리서치 파이프라인을 통해 의사결정을 고도화합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms">
+      <div class="section-header">
+        <h2 data-ko="내부 분석 플랫폼" data-en="Proprietary Analytics Platforms">내부 분석 플랫폼</h2>
+        <p data-ko="임직원 및 인가된 관계자 전용 시스템입니다. 열람을 위해 1차 확인 비밀번호가 필요합니다." data-en="Restricted to authorized personnel. Access verification password is required.">
+          임직원 및 인가된 관계자 전용 시스템입니다. 열람을 위해 1차 확인 비밀번호가 필요합니다.
+        </p>
+      </div>
+      <div class="platform-grid">
+        <div class="platform-card">
+          <div>
+            <span class="platform-tag">QUANT & MARKET DASHBOARD</span>
+            <h3>Skylit Stock Intelligence</h3>
+            <p data-ko="실시간 시장 지표, 기술적 변동성 분석 및 주요 종목 스크리닝을 지원하는 스카이릿 자체 인텔리전스 시스템입니다." data-en="Skylit's proprietary intelligence system providing real-time market metrics, technical volatility analysis, and equity screening.">
+              실시간 시장 지표, 기술적 변동성 분석 및 주요 종목 스크리닝을 지원하는 스카이릿 자체 인텔리전스 시스템입니다.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="platform-link-btn"
+            data-url="https://stock.skylit.co.kr"
+            data-title="Skylit Stock Intelligence"
+          >
+            <span data-ko="플랫폼 접속하기 →" data-en="Launch Platform →">플랫폼 접속하기 →</span>
+          </button>
+        </div>
+
+        <div class="platform-card">
+          <div>
+            <span class="platform-tag">AI RESEARCH & BRIEFING</span>
+            <h3>Skylit Stock AI Report</h3>
+            <p data-ko="글로벌 매크로 동향, 기업 실적 및 주요 시장 이슈를 AI 파이프라인으로 요약·분석하는 리서치 리포트 포털입니다." data-en="AI-powered research portal summarizing global macro trends, corporate earnings, and key market developments.">
+              글로벌 매크로 동향, 기업 실적 및 주요 시장 이슈를 AI 파이프라인으로 요약·분석하는 리서치 리포트 포털입니다.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="platform-link-btn"
+            data-url="https://report.skylit.co.kr"
+            data-title="Skylit Stock AI Report"
+          >
+            <span data-ko="리포트 열람하기 →" data-en="Open AI Report →">리포트 열람하기 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="section-header">
+        <h2 data-ko="기업 개요" data-en="Corporate Overview">기업 개요</h2>
+        <p data-ko="유한회사 스카이릿의 기본 법인 정보입니다." data-en="Corporate profile of SKYLIT Ltd.">
+          유한회사 스카이릿의 기본 법인 정보입니다.
+        </p>
+      </div>
+      <table class="info-table">
+        <tbody>
+          <tr>
+            <th data-ko="법인명" data-en="Company Name">법인명</th>
+            <td data-ko="유한회사 스카이릿 (SKYLIT Ltd)" data-en="SKYLIT Ltd (유한회사 스카이릿)">유한회사 스카이릿 (SKYLIT Ltd)</td>
+          </tr>
+          <tr>
+            <th data-ko="대표이사" data-en="Managing Director">대표이사</th>
+            <td data-ko="곽동우 (Eric Kwak)" data-en="Eric Kwak (곽동우)">곽동우 (Eric Kwak)</td>
+          </tr>
+          <tr>
+            <th data-ko="설립연도" data-en="Established">설립연도</th>
+            <td data-ko="2026년" data-en="2026">2026년</td>
+          </tr>
+          <tr>
+            <th data-ko="주요 사업 영역" data-en="Core Business">주요 사업 영역</th>
+            <td data-ko="법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석" data-en="Corporate Asset Management, Domestic & Global Securities Investment, Data-Driven Market Analytics">
+              법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석
+            </td>
+          </tr>
+          <tr>
+            <th data-ko="소재지" data-en="Location">소재지</th>
+            <td data-ko="서울특별시 강남구" data-en="Gangnam-gu, Seoul, Republic of Korea">서울특별시 강남구</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
   </main>
 
   <footer>
-    <div class="footer-inner">
-      <div data-i18n="footerLeft"><strong>유한회사 스카이릿 (Skylit)</strong> · 대표이사 곽동우</div>
-      <div>© 2026 Skylit. All rights reserved.</div>
-    </div>
+    <p>&copy; 2026 SKYLIT Ltd (유한회사 스카이릿). All rights reserved.</p>
   </footer>
 
-  <!-- 비밀번호 확인 모달 -->
-  <div class="modal-backdrop" id="pw-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- Access Verification Modal -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <div class="modal-eyebrow" data-i18n="modalEyebrow">Access Verification</div>
-      <h3 class="modal-title" id="modal-title">접속 비밀번호 입력</h3>
-      <p class="modal-desc" id="modal-desc" data-i18n="modalDesc">해당 자료를 열람하려면 비밀번호를 입력해 주세요.</p>
-      <form id="pw-form" onsubmit="verifyPassword(event)">
-        <input
-          type="password"
-          id="pw-input"
-          class="pw-input"
-          placeholder="비밀번호 입력"
-          autocomplete="off"
-          inputmode="numeric"
-        />
-        <div class="pw-error" id="pw-error" data-i18n="pwError">비밀번호가 올바르지 않습니다. 다시 입력해 주세요.</div>
-        <div class="modal-actions">
-          <button type="button" class="btn-cancel" onclick="closePasswordModal()" data-i18n="btnCancel">취소</button>
-          <button type="submit" class="btn-confirm" data-i18n="btnConfirm">확인</button>
-        </div>
-      </form>
+      <h3 id="modalTitle">접근 확인</h3>
+      <p id="modalDesc" data-ko="인가된 사용자 확인을 위해 비밀번호를 입력해 주세요." data-en="Please enter the verification password to proceed.">
+        인가된 사용자 확인을 위해 비밀번호를 입력해 주세요.
+      </p>
+      <input
+        type="password"
+        id="passwordInput"
+        class="modal-input"
+        placeholder="비밀번호 입력"
+        autocomplete="off"
+      />
+      <div id="modalError" class="modal-error"></div>
+      <div class="modal-actions">
+        <button type="button" id="cancelBtn" class="btn-cancel" data-ko="취소" data-en="Cancel">취소</button>
+        <button type="button" id="confirmBtn" class="btn-confirm" data-ko="확인" data-en="Confirm">확인</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const ACCESS_CODE = "1122";
-    let pendingTarget = null;
+    (function () {
+      const ACCESS_CODE = '1122';
+      let currentLang = 'ko';
+      let targetUrl = '';
 
-    const translations = {
-      ko: {
-        docTitle: "유한회사 스카이릿 | Skylit",
-        brandKor: "유한회사 스카이릿",
-        navPlatforms: "플랫폼",
-        navBusiness: "주요 사업",
-        navOverview: "기업 개요",
-        heroEyebrow: "Corporate Asset Management & Strategic Investment",
-        heroTitle: "데이터와 원칙 기반의<br />지속 가능한 자산 운용",
-        heroDesc: "유한회사 스카이릿(Skylit)은 체계적인 리스크 관리와 정량적 분석을 바탕으로 장기적 가치 창출과 안정적인 현금 흐름을 추구하는 자산운용 및 투자 전문 법인입니다.",
-        ctaPlatforms: "리서치·분석 도구 보기",
-        ctaBusiness: "주요 사업 영역",
-        platformsTitle: "분석 플랫폼 및 리포트",
-        platformsSub: "스카이릿의 시장 데이터 분석 대시보드와 AI 기반 종목·시황 리포트를 확인하실 수 있습니다. (접속 비밀번호 입력 필요)",
-        badgeIntel: "ANALYTICS APP",
-        tagIntel: "🔒 비밀번호 보호",
-        descIntel: "주요 종목 및 시장 지표를 다각도로 살펴볼 수 있는 스카이릿의 인터랙티브 주식 인텔리전스 웹 앱입니다.",
-        openIntel: "비밀번호 입력 후 열기 ↗",
-        badgeAi: "AI REPORT",
-        tagAi: "🔒 비밀번호 보호",
-        descAi: "핵심 시장 변수와 종목 인사이트를 구조화해 정리한 스카이릿의 AI 기반 투자 분석 리포트입니다.",
-        openAi: "비밀번호 입력 후 열기 ↗",
-        businessTitle: "주요 사업 영역",
-        card1Title: "법인 자산 운용",
-        card1Desc: "국내외 상장지수펀드(ETF) 및 우량 자산을 중심으로 현금 흐름과 자본 성장의 균형을 맞춘 포트폴리오를 운용합니다.",
-        card2Title: "정량적 리서치 및 시스템 구축",
-        card2Desc: "시장 데이터 분석과 자동화된 모니터링 시스템을 통해 객관적이고 일관된 의사결정 체계를 고도화합니다.",
-        card3Title: "전략적 투자 및 자문",
-        card3Desc: "엔터프라이즈 IT·클라우드 산업에 대한 깊은 이해를 바탕으로 유망 기술 기업 및 자산 배분 인사이트를 제공합니다.",
-        overviewTitle: "기업 개요",
-        thName: "법인명",
-        tdName: "유한회사 스카이릿 (Skylit)",
-        thCeo: "대표이사",
-        tdCeo: "곽동우 (Eric Kwak)",
-        thEst: "설립연도",
-        tdEst: "2026년",
-        thLoc: "소재지",
-        tdLoc: "서울특별시 강남구",
-        thFocus: "주요 사업 영역",
-        tdFocus: "법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석",
-        footerLeft: "<strong>유한회사 스카이릿 (Skylit)</strong> · 대표이사 곽동우",
-        modalEyebrow: "Access Verification",
-        modalDesc: "해당 자료를 열람하려면 비밀번호를 입력해 주세요.",
-        pwPlaceholder: "비밀번호 입력",
-        pwError: "비밀번호가 올바르지 않습니다. 다시 입력해 주세요.",
-        btnCancel: "취소",
-        btnConfirm: "확인"
-      },
-      en: {
-        docTitle: "Skylit | Corporate Asset Management & Investment",
-        brandKor: "Skylit LLC",
-        navPlatforms: "Platforms",
-        navBusiness: "Business",
-        navOverview: "Overview",
-        heroEyebrow: "Corporate Asset Management & Strategic Investment",
-        heroTitle: "Disciplined Asset Management<br />Driven by Data and Principles",
-        heroDesc: "Skylit is a private investment and asset management firm dedicated to long-term capital appreciation and sustainable cash flow through systematic risk control and quantitative research.",
-        ctaPlatforms: "Explore Tools & Reports",
-        ctaBusiness: "Core Business",
-        platformsTitle: "Intelligence & Research",
-        platformsSub: "Access Skylit's interactive equity analytics platform and AI-powered market & stock report. (Passcode required)",
-        badgeIntel: "ANALYTICS APP",
-        tagIntel: "🔒 Passcode Protected",
-        descIntel: "Skylit's web application for exploring equities and market indicators through structured visual analytics.",
-        openIntel: "Enter Passcode & Open ↗",
-        badgeAi: "AI REPORT",
-        tagAi: "🔒 Passcode Protected",
-        descAi: "Skylit's AI-assisted equity analysis report synthesizing key market drivers and investment insights.",
-        openAi: "Enter Passcode & Open ↗",
-        businessTitle: "What We Do",
-        card1Title: "Corporate Asset Management",
-        card1Desc: "Managing balanced portfolios across domestic and global equities and ETFs to achieve steady cash flow and capital growth.",
-        card2Title: "Quantitative Research & Systems",
-        card2Desc: "Developing data-driven analytics and automated monitoring pipelines for disciplined investment decisions.",
-        card3Title: "Strategic Investment & Advisory",
-        card3Desc: "Leveraging deep enterprise IT and cloud industry expertise to evaluate growth opportunities and asset allocation.",
-        overviewTitle: "Corporate Profile",
-        thName: "Company Name",
-        tdName: "Skylit (유한회사 스카이릿)",
-        thCeo: "CEO / Managing Director",
-        tdCeo: "Eric Kwak (Dongwoo Kwak)",
-        thEst: "Established",
-        tdEst: "2026",
-        thLoc: "Location",
-        tdLoc: "Gangnam-gu, Seoul, Republic of Korea",
-        thFocus: "Core Business",
-        tdFocus: "Corporate Asset Management, Global Equity & ETF Investment, Quantitative Analytics",
-        footerLeft: "<strong>Skylit</strong> · CEO Eric Kwak (Dongwoo Kwak)",
-        modalEyebrow: "Access Verification",
-        modalDesc: "Please enter the passcode to open this resource.",
-        pwPlaceholder: "Enter passcode",
-        pwError: "Incorrect passcode. Please try again.",
-        btnCancel: "Cancel",
-        btnConfirm: "Confirm"
-      }
-    };
+      const langToggle = document.getElementById('langToggle');
+      const authModal = document.getElementById('authModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const passwordInput = document.getElementById('passwordInput');
+      const modalError = document.getElementById('modalError');
+      const cancelBtn = document.getElementById('cancelBtn');
+      const confirmBtn = document.getElementById('confirmBtn');
 
-    let currentLang = "ko";
+      // Language Toggle
+      langToggle.addEventListener('click', () => {
+        currentLang = currentLang === 'ko' ? 'en' : 'ko';
+        langToggle.textContent = currentLang === 'ko' ? 'EN' : 'KO';
+        document.documentElement.lang = currentLang;
 
-    function setLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      document.title = translations[lang].docTitle;
+        document.querySelectorAll('[data-ko][data-en]').forEach((el) => {
+          el.innerHTML = el.getAttribute(`data-${currentLang}`);
+        });
 
-      document.getElementById("btn-ko").classList.toggle("active", lang === "ko");
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (translations[lang][key] !== undefined) {
-          el.innerHTML = translations[lang][key];
-        }
+        passwordInput.placeholder = currentLang === 'ko' ? '비밀번호 입력' : 'Enter password';
       });
 
-      document.getElementById("pw-input").placeholder = translations[lang].pwPlaceholder;
-    }
+      // Open Modal for Protected Links
+      document.querySelectorAll('.platform-link-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          targetUrl = btn.getAttribute('data-url');
+          const title = btn.getAttribute('data-title');
+          modalTitle.textContent = title;
+          passwordInput.value = '';
+          modalError.textContent = '';
+          authModal.classList.add('active');
+          setTimeout(() => passwordInput.focus(), 50);
+        });
+      });
 
-    function openPasswordModal(title, url) {
-      pendingTarget = { title, url };
-      document.getElementById("modal-title").textContent = title;
-      const input = document.getElementById("pw-input");
-      const errorEl = document.getElementById("pw-error");
-      input.value = "";
-      errorEl.classList.remove("show");
-      document.getElementById("pw-modal").classList.add("open");
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closePasswordModal() {
-      pendingTarget = null;
-      document.getElementById("pw-modal").classList.remove("open");
-      document.getElementById("pw-error").classList.remove("show");
-    }
-
-    function verifyPassword(event) {
-      event.preventDefault();
-      const input = document.getElementById("pw-input");
-      const errorEl = document.getElementById("pw-error");
-
-      if (input.value.trim() === ACCESS_CODE && pendingTarget) {
-        const targetUrl = pendingTarget.url;
-        closePasswordModal();
-        window.open(targetUrl, "_blank", "noopener,noreferrer");
-      } else {
-        errorEl.classList.add("show");
-        input.focus();
-        input.select();
+      function closeModal() {
+        authModal.classList.remove('active');
+        targetUrl = '';
       }
-    }
 
-    document.getElementById("pw-modal").addEventListener("click", function (e) {
-      if (e.target === this) {
-        closePasswordModal();
+      function verifyAndRedirect() {
+        if (passwordInput.value.trim() === ACCESS_CODE) {
+          const urlToOpen = targetUrl;
+          closeModal();
+          window.open(urlToOpen, '_blank', 'noopener,noreferrer');
+        } else {
+          modalError.textContent =
+            currentLang === 'ko'
+              ? '비밀번호가 일치하지 않습니다. 다시 확인해 주세요.'
+              : 'Incorrect password. Please try again.';
+          passwordInput.value = '';
+          passwordInput.focus();
+        }
       }
-    });
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && document.getElementById("pw-modal").classList.contains("open")) {
-        closePasswordModal();
-      }
-    });
+      cancelBtn.addEventListener('click', closeModal);
+      confirmBtn.addEventListener('click', verifyAndRedirect);
+
+      passwordInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyAndRedirect();
+        if (e.key === 'Escape') closeModal();
+      });
+
+      authModal.addEventListener('click', (e) => {
+        if (e.target === authModal) closeModal();
+      });
+    })();
   </script>
 </body>
 </html>
