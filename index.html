@@ -59,7 +59,6 @@
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
       text-decoration: none;
     }
 
@@ -67,18 +66,6 @@
       display: block;
       height: 44px;
       width: auto;
-    }
-
-    .brand-divider {
-      width: 1px;
-      height: 22px;
-      background-color: var(--border-light);
-    }
-
-    .brand-ko {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-sub);
     }
 
     .nav-right {
@@ -527,7 +514,7 @@
     }
 
     @media (max-width: 680px) {
-      .nav-menu, .brand-divider, .brand-ko {
+      .nav-menu {
         display: none;
       }
       .hero-banner {
@@ -577,13 +564,11 @@
             letter-spacing="1.6"
           >BEYOND HORIZON</text>
         </svg>
-        <span class="brand-divider"></span>
-        <span class="brand-ko" data-ko="유한회사 스카이릿" data-en="SKYLIT Ltd">유한회사 스카이릿</span>
       </a>
 
       <div class="nav-right">
         <nav class="nav-menu">
-          <a href="#platforms" data-ko="플랫폼" data-en="Platforms">플랫폼</a>
+          <a href="#platforms" data-ko="분석플랫폼" data-en="Analytics Platforms">분석플랫폼</a>
           <a href="#business" data-ko="주요 사업" data-en="Business">주요 사업</a>
           <a href="#overview" data-ko="기업 개요" data-en="Overview">기업 개요</a>
         </nav>
@@ -613,7 +598,6 @@
 
     <!-- Platforms Section -->
     <section id="platforms" class="section-block">
-      <div class="section-kicker">INTELLIGENCE &amp; RESEARCH</div>
       <h2 class="section-title" data-ko="분석 플랫폼 및 리포트" data-en="Analytics Platforms &amp; Reports">분석 플랫폼 및 리포트</h2>
       <p class="section-desc" data-ko="스카이릿의 시장 데이터 분석 대시보드와 AI 기반 종목·시황 리포트를 확인하실 수 있습니다. (접속 비밀번호 입력 필요)" data-en="Access Skylit's market data analytics dashboard and AI-driven equity &amp; macro research reports. (Verification password required)">
         스카이릿의 시장 데이터 분석 대시보드와 AI 기반 종목·시황 리포트를 확인하실 수 있습니다. (접속 비밀번호 입력 필요)
@@ -623,32 +607,32 @@
         <div class="platform-card">
           <div>
             <div class="card-top-row">
-              <span class="tag-pill">ANALYTICS APP</span>
+              <span class="tag-pill">QUANT &amp; MARKET DASHBOARD</span>
               <span class="lock-badge" data-ko="🔒 비밀번호 보호" data-en="🔒 Password Protected">🔒 비밀번호 보호</span>
             </div>
             <h3>Skylit Stock Intelligence</h3>
-            <p data-ko="주요 종목 및 시장 지표를 다각도로 살펴볼 수 있는 스카이릿의 인터랙티브 주식 인텔리전스 웹 앱입니다." data-en="Skylit's interactive stock intelligence web application for multi-dimensional analysis of key equities and market indicators.">
-              주요 종목 및 시장 지표를 다각도로 살펴볼 수 있는 스카이릿의 인터랙티브 주식 인텔리전스 웹 앱입니다.
+            <p data-ko="실시간 시장 지표, 기술적 변동성 분석 및 주요 종목 스크리닝을 지원하는 스카이릿 자체 인텔리전스 시스템입니다." data-en="Skylit's proprietary intelligence system supporting real-time market indicators, technical volatility analysis, and key stock screening.">
+              실시간 시장 지표, 기술적 변동성 분석 및 주요 종목 스크리닝을 지원하는 스카이릿 자체 인텔리전스 시스템입니다.
             </p>
           </div>
           <button type="button" class="open-link-btn" data-key="intelligence" data-title="Skylit Stock Intelligence">
-            <span data-ko="비밀번호 입력 후 열기 ↗" data-en="Enter Password to Open ↗">비밀번호 입력 후 열기 ↗</span>
+            <span data-ko="플랫폼 접속하기 ↗" data-en="Access Platform ↗">플랫폼 접속하기 ↗</span>
           </button>
         </div>
 
         <div class="platform-card">
           <div>
             <div class="card-top-row">
-              <span class="tag-pill">AI REPORT</span>
+              <span class="tag-pill">AI RESEARCH &amp; BRIEFING</span>
               <span class="lock-badge" data-ko="🔒 비밀번호 보호" data-en="🔒 Password Protected">🔒 비밀번호 보호</span>
             </div>
             <h3>Skylit Stock AI Report</h3>
-            <p data-ko="핵심 시장 변수와 종목 인사이트를 구조화해 정리한 스카이릿의 AI 기반 투자 분석 리포트입니다." data-en="Skylit's AI-powered investment research report structuring key market variables and equity insights.">
-              핵심 시장 변수와 종목 인사이트를 구조화해 정리한 스카이릿의 AI 기반 투자 분석 리포트입니다.
+            <p data-ko="글로벌 매크로 동향, 기업 실적 및 주요 시장 이슈를 AI 파이프라인으로 요약·분석하는 리서치 리포트 포털입니다." data-en="A research report portal summarizing and analyzing global macro trends, corporate earnings, and key market issues through an AI pipeline.">
+              글로벌 매크로 동향, 기업 실적 및 주요 시장 이슈를 AI 파이프라인으로 요약·분석하는 리서치 리포트 포털입니다.
             </p>
           </div>
           <button type="button" class="open-link-btn" data-key="report" data-title="Skylit Stock AI Report">
-            <span data-ko="비밀번호 입력 후 열기 ↗" data-en="Enter Password to Open ↗">비밀번호 입력 후 열기 ↗</span>
+            <span data-ko="리포트 열람하기 ↗" data-en="View Report ↗">리포트 열람하기 ↗</span>
           </button>
         </div>
       </div>
@@ -656,7 +640,6 @@
 
     <!-- Core Business Section -->
     <section id="business" class="section-block">
-      <div class="section-kicker">CORE BUSINESS</div>
       <h2 class="section-title" data-ko="주요 사업 영역" data-en="Core Business Areas">주요 사업 영역</h2>
       <p class="section-desc" data-ko="유한회사 스카이릿이 집중하는 핵심 운용 및 분석 역량입니다." data-en="Core investment management and analytical capabilities of SKYLIT Ltd.">
         유한회사 스카이릿이 집중하는 핵심 운용 및 분석 역량입니다.
@@ -666,14 +649,14 @@
         <div class="business-card">
           <span class="num-badge">01</span>
           <h3 data-ko="법인 자산 운용" data-en="Corporate Asset Management">법인 자산 운용</h3>
-          <p data-ko="국내외 상장지수펀드(ETF) 및 우량 자산을 중심으로 현금 흐름과 자본 성장에 균형을 맞춘 포트폴리오를 운용합니다." data-en="Manages balanced portfolios focused on domestic and global ETFs and quality assets for steady cash flow and capital appreciation.">
-            국내외 상장지수펀드(ETF) 및 우량 자산을 중심으로 현금 흐름과 자본 성장에 균형을 맞춘 포트폴리오를 운용합니다.
+          <p data-ko="중장기 자본 성장과 안정적인 현금흐름 창출을 목표로 법인 고유 자산을 체계적으로 배분하고 운용합니다." data-en="Systematically allocates and manages proprietary corporate assets with the goal of mid-to-long-term capital growth and stable cash flow generation.">
+            중장기 자본 성장과 안정적인 현금흐름 창출을 목표로 법인 고유 자산을 체계적으로 배분하고 운용합니다.
           </p>
         </div>
 
         <div class="business-card">
           <span class="num-badge">02</span>
-          <h3 data-ko="정량적 리서치 및 시스템 구축" data-en="Quantitative Research &amp; Systems">정량적 리서치 및 시스템 구축</h3>
+          <h3 data-ko="데이터 기반 시장 분석" data-en="Data-Driven Market Analytics">데이터 기반 시장 분석</h3>
           <p data-ko="시장 데이터 분석과 자동화된 모니터링 시스템을 통해 객관적이고 일관된 의사결정 체계를 고도화합니다." data-en="Enhances objective and consistent investment decision-making through market data analytics and automated monitoring systems.">
             시장 데이터 분석과 자동화된 모니터링 시스템을 통해 객관적이고 일관된 의사결정 체계를 고도화합니다.
           </p>
