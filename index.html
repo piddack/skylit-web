@@ -233,8 +233,11 @@
     /* Platform Cards */
     .platform-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
+    }
+    @media (max-width: 720px) {
+      .platform-grid { grid-template-columns: 1fr; }
     }
 
     .platform-card {
@@ -646,6 +649,22 @@
             <span data-ko="리포트 열람하기 ↗" data-en="View Report ↗">리포트 열람하기 ↗</span>
           </button>
         </div>
+
+        <div class="platform-card">
+          <div>
+            <div class="card-top-row">
+              <span class="tag-pill">TAX &amp; PENSION · WEEKLY</span>
+              <span class="lock-badge" data-ko="🔒 비밀번호 보호" data-en="🔒 Password Protected">🔒 비밀번호 보호</span>
+            </div>
+            <h3>Skylit 절세 및 연금 솔루션</h3>
+            <p data-ko="ISA·연금저축·IRP·일반계좌별로 돈이 몰리는 ETF와 월배당 분배율·총수익 순위, 특별분배 동향을 매주 금요일 정리해 계좌별로 어디에 무엇을 담을지 제안합니다." data-en="Weekly every Friday: ETFs drawing money in ISA, pension, IRP and taxable accounts, monthly-dividend yield and total-return rankings, and special distributions, with picks for each account.">
+              ISA·연금저축·IRP·일반계좌별로 돈이 몰리는 ETF와 월배당 분배율·총수익 순위, 특별분배 동향을 매주 금요일 정리해 계좌별로 어디에 무엇을 담을지 제안합니다.
+            </p>
+          </div>
+          <button type="button" class="open-link-btn" data-key="pension" data-title="Skylit 절세 및 연금 솔루션">
+            <span data-ko="솔루션 보기 ↗" data-en="View Solution ↗">솔루션 보기 ↗</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -745,7 +764,8 @@
       const PLATFORM_URLS = {
         intelligence: 'https://skylit-stock-intelligence-kmokanfihxrkepqgbvjkbk.streamlit.app/',
         dashboard: 'https://claude.ai/artifact/RBhHTotz4ktn1Pai6cSxPj',
-        report: 'https://claude.ai/artifact/T3oac6Q7SmCTMU7cCCVHJR'
+        report: 'https://claude.ai/artifact/T3oac6Q7SmCTMU7cCCVHJR',
+        pension: 'https://claude.ai/artifact/Sg4P4dSQE25GtbKfdPgwQE'
       };
 
       const ACCESS_CODE = '1122';
