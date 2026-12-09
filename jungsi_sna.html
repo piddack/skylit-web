@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지훈이를 위한 정시조합추천기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, calm and exact
+   IDEA 원서 접수증 세 장을 책상 위에 펼쳐 놓은 모습
+   PICTURE 가·나·다 원서 카드 세 장 + 최종 행선지 분포 막대
+   COLOUR deep sea ground, sky, white, signal pink for 탈락 위험
+   TYPE Hanken Grotesk 300 large numbers + Noto Sans KR
+   LAYOUT laptop: 입력 패널 왼쪽, 결과 오른쪽 / phone: 제목, 결과, 입력 */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#10304f;--line:#24507a;--ink:#f4f8fc;--mute:#a9c3da;--sky:#8fd3ff;--pink:#ff5c8a;--g1:#2fbf71;--g2:#a7e37a;--y:#ffd54a;--r:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.num{font-family:"Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+button:hover{border-color:var(--sky)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button.pri{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-bottom:0}
+h1{font:300 clamp(32px,5vw,48px)/1.05 "Hanken Grotesk","Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0}
+h1 b{font-weight:700}
+.stat{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.pill.ok{color:var(--g2);border-color:#2f6b4f}.pill.bad{color:var(--pink);border-color:#7a2b45}
+</style>
+<header class="band top">
+  <h1><b>정시 조합</b> 추천기</h1>
+  <div class="stat"><span class="pill" id="stSheet">시트 연결 중</span><span class="pill" id="st4">시트4 대기</span><span class="pill" id="stSave">저장 확인 중</span><span class="pill" id="stAi">Claude 확인 중</span></div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:17px;margin:0 0 12px;font-weight:700}
+.grid{display:grid;grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.grid .h{font-size:13px;color:var(--mute)}
+.grid label{font-size:14px;color:var(--mute)}
+input,select,textarea{width:100%;min-height:44px;background:#0c2a47;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{min-height:80px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.f{margin-top:12px}.f>label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.derived{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:14px}
+.derived div{border-top:1px solid var(--line);padding-top:8px}
+.derived .v{font:500 26px/1.1 "Hanken Grotesk",sans-serif}
+.derived .k{font-size:13px;color:var(--mute)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-top:10px}.chk input{width:20px;min-height:20px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+</style>
+<section class="band main" style="padding-top:20px">
+  <div class="card inputs">
+    <h2>성적</h2>
+    <div class="grid">
+      <span></span><span class="h">표준점수</span><span class="h">백분위</span>
+      <label for="korS">국어</label><input id="korS" inputmode="numeric" class="num"><input id="korP" inputmode="numeric" class="num">
+      <label for="matS">수학</label><input id="matS" inputmode="numeric" class="num"><input id="matP" inputmode="numeric" class="num">
+      <input id="t1n" aria-label="탐구1 과목"><input id="t1S" inputmode="numeric" class="num" aria-label="탐구1 표준점수"><input id="t1P" inputmode="numeric" class="num" aria-label="탐구1 백분위">
+      <input id="t2n" aria-label="탐구2 과목"><input id="t2S" inputmode="numeric" class="num" aria-label="탐구2 표준점수"><input id="t2P" inputmode="numeric" class="num" aria-label="탐구2 백분위">
+    </div>
+    <div class="row2">
+      <div><label class="hint" for="matSel">수학 선택</label><select id="matSel"><option>확통</option><option>미적</option><option>기하</option></select></div>
+      <div><label class="hint" for="engG">영어 등급</label><select id="engG"></select></div>
+    </div>
+    <div class="row2">
+      <div><label class="hint" for="hisG">한국사 등급</label><select id="hisG"></select></div>
+      <div><label class="hint" for="korSel">국어 선택</label><select id="korSel"><option>언매</option><option>화작</option></select></div>
+    </div>
+    <div class="derived" id="derived"></div>
+
+    <h2 style="margin-top:22px">지원 후보</h2>
+    <div class="f"><label for="schools">대학 (선호 순서대로, 쉼표로 · 비우면 전체)</label><input id="schools"><p class="hint" id="skipped"></p></div>
+    <div class="f"><label for="kw">학과 가점 키워드</label><input id="kw"></div>
+    <div class="row2" style="margin-top:12px"><div><label class="hint" for="aggs">공격 우선 학교</label><input id="aggs"></div><div><label class="hint" for="snps">스나 학교</label><input id="snps"></div></div>
+    <div class="row2" style="margin-top:12px"><div><label class="hint" for="minCap">최소 정원 (이보다 적으면 제외)</label><input id="minCap" inputmode="numeric" class="num"></div><div></div></div>
+    <div class="row2" style="margin-top:8px"><div><label class="hint" for="exs">조합에서 뺄 학교</label><input id="exs"></div><div><label class="hint" for="one">한 장만 넣을 학교</label><input id="one"></div></div>
+    <div class="f"><label for="exkw">제외할 학과 키워드</label><input id="exkw"></div>
+    <label class="chk"><input type="checkbox" id="noX" checked> 의견에 ✕ 표시된 학과 제외</label>
+    <label class="chk"><input type="checkbox" id="noStd" checked> &lt;표준점수&gt; 2번 전형 제외</label>
+    <div class="f"><label for="sid">구글 시트 ID</label><input id="sid" class="num"></div>
+    <div class="acts"><button class="pri" id="run">조합 계산</button><button id="reload">시트 다시 읽기</button><button id="save">저장</button></div>
+    <p class="hint">입력값은 자동 저장되어 다음에 열어도 남아 있습니다. 시트1~4를 함께 읽습니다. 시트4에 있는 학과는 적정·예상·소신 점수로 확률을 계산하고, 색이 비어 있는 학과는 '미정'으로 목록에만 표시합니다.</p>
+  </div>
+
+<style>
+.res h2{font-size:17px;margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.tabrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+.tr{display:inline-block;font-size:12px;padding:1px 6px;border-radius:4px;border:1px solid #9fb6cc;margin-left:4px}
+.tabs button[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:700}
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.tickets{grid-template-columns:minmax(0,1fr)}}
+.tk{position:relative;background:#f4f8fc;color:#0a2540;border-radius:12px;padding:14px 14px 16px;min-height:170px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 #06192d}
+.tk::after{content:"";position:absolute;left:12px;right:12px;top:46px;border-top:2px dashed #c6d6e6}
+.tk .gun{font:700 22px/1 "Hanken Grotesk","Noto Sans KR";display:flex;justify-content:space-between;align-items:center;height:32px}
+.tk .u{font-size:14px;color:#3c5873;margin-top:10px}
+.tk .d{font:700 19px/1.25 "Noto Sans KR";overflow-wrap:anywhere}
+.tk .meta{font-size:13px;color:#3c5873}
+.tk .desc{font-size:13px;line-height:1.45;color:#1d3a57;background:#e6eef7;border-radius:6px;padding:6px 8px}
+.tk .op{font-size:13px;color:#24415e;margin-top:auto;border-top:1px solid #d7e3ee;padding-top:8px}
+.tk.empty{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.chip{font:700 13px/1 "Noto Sans KR";padding:6px 9px;border-radius:99px;white-space:nowrap}
+.c-진초{background:var(--g1);color:#04220f}.c-연초{background:var(--g2);color:#13310a}.c-노랑{background:var(--y);color:#3a2c00}.c-분홍{background:#ffb3c7;color:#4a0b1e}.c-빨강{background:var(--r);color:#3a0505}.c-미정{background:transparent;color:var(--mute);border:1px dashed var(--line)}
+.dist{margin-top:12px}
+.opt{padding:14px 0 18px;border-top:1px solid var(--line)}.opt:first-child{border-top:0;padding-top:0}
+.oh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline;margin-bottom:10px}.oh>b{font:700 20px/1 "Hanken Grotesk","Noto Sans KR"}.oh span{font-size:14px;color:var(--mute)}.oh span b{color:var(--ink);font-size:16px}.oh .pk{color:var(--pink)!important}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:#0c2a47}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:16px}
+.kp .v{font:300 clamp(30px,4vw,44px)/1 "Hanken Grotesk",sans-serif}
+.kp .k{font-size:13px;color:var(--mute);margin-top:4px}
+.kp .warn .v{color:var(--pink)}
+.why{font-size:14px;color:var(--mute);margin-top:12px}
+</style>
+  <div class="card res">
+    <h2 id="resTitle">추천 조합</h2>
+    <div class="tabrow">
+      <div class="tabs" role="group" aria-label="성향" id="stabs"><button data-s="safe" aria-pressed="false">안정</button><button data-s="bal" aria-pressed="true">균형</button><button data-s="agg" aria-pressed="false">공격</button><button data-s="snipe" aria-pressed="false">스나</button></div>
+      <div class="tabs" role="group" aria-label="계열" id="ttabs"><button data-t="문과" aria-pressed="false">문과</button><button data-t="이과" aria-pressed="false">이과</button><button data-t="통합" aria-pressed="true">통합</button></div>
+    </div>
+    <p class="hint" id="aggNote" hidden>공격 조합은 '공격 우선 학교'를 두 장 이상 넣고, 그 학교들에 가점을 줘서 고릅니다.</p>
+    <div id="opts"></div>
+    <p class="why" id="why">시트4에 있는 학과는 내 환산점수를 적정(80%)·예상(50%)·소신(20%) 점수 사이에 넣어 확률을 계산하고, 없는 학과는 색으로 어림합니다 (진초 85%, 연초 62%, 노랑 33%, 분홍 15%, 빨강 8%). 같은 점수대 카드는 함께 떨어지는 경향이 있어 실제 위험은 조금 더 클 수 있습니다. 카드의 학과 설명과 전망은 일반적인 경향을 요약한 것입니다.</p>
+  </div>
+</section>
+
+<style>
+.uni .lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:800px){.uni .lists{grid-template-columns:minmax(0,1fr)}}
+.uni h4{font-size:16px;margin:0 0 4px}
+.ul{display:grid;gap:8px;margin-top:8px}
+.ui{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ui .g{font:700 16px/1 "Hanken Grotesk","Noto Sans KR";color:var(--sky)}
+.ui .t{font-weight:700;overflow-wrap:anywhere}
+.ui .m{font-size:13px;color:var(--mute)}
+.ui .pc{display:flex;flex-direction:column;align-items:flex-end;gap:8px;white-space:nowrap}
+.ui .pc b{font:500 22px/1.1 "Hanken Grotesk",sans-serif}
+.ui .pc .chip{display:inline-block;line-height:1.2}
+</style>
+<section class="band uni">
+  <h3>학교별 보기</h3>
+  <div class="tabs" role="group" aria-label="학교" id="utabs"><button data-u="세종" aria-pressed="true">세종대</button><button data-u="국민" aria-pressed="false">국민대</button><button data-u="숭실" aria-pressed="false">숭실대</button><button data-u="건국" aria-pressed="false">건국대</button><button data-u="단국" aria-pressed="false">단국대</button><button data-u="항공" aria-pressed="false">항공대</button><button data-u="광운" aria-pressed="false">광운대</button><button data-u="가천" aria-pressed="false">가천대</button><button data-u="명지" aria-pressed="false">명지대</button><button data-u="한양에" aria-pressed="false">한양대 ERICA</button></div>
+  <p class="hint" id="uNote"></p>
+  <div class="lists">
+    <div><h4>가능성 높은 학과</h4><p class="hint">합격 확률 20% 이상 (소신점수 이상), 높은 순. '이월'은 1/3 수시이월 공고 후 군 확정</p><div class="ul" id="uHigh"></div></div>
+    <div><h4>스나 후보</h4><p class="hint">확률 5~20%, 소신점수까지 가까운 순. 인원이 많을수록 추합 여지가 큼</p><div class="ul" id="uSnipe"></div></div>
+  </div>
+</section>
+
+<style>
+.ai{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.out{white-space:pre-wrap;background:#0c2a47;border:1px solid var(--line);border-radius:10px;padding:16px;min-height:120px;font-size:15px}
+h3{font-size:20px;margin:0 0 6px}
+</style>
+
+
+<style>
+.list table{width:100%;border-collapse:collapse;font-size:14px}
+.list th,.list td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.list th{color:var(--mute);font-weight:500;font-size:13px}
+.list td.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--sky)}
+.kb{font-size:14px;color:var(--mute)}.kb b{color:var(--ink)}
+</style>
+<section class="band list">
+  <h3>후보 학과 <span class="hint" id="cnt"></span></h3>
+  <div class="scroll"><table><thead><tr><th>군</th><th>대학</th><th>학과</th><th>정원</th><th>색</th><th>확률</th><th>내 점수−예상</th><th>의견</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <details><summary>수시이월 학과 (1/3 공고 후 군 확인)</summary><div class="scroll"><table><tbody id="tbI"></tbody></table></div></details>
+  <details><summary>시트를 못 읽을 때: 직접 붙여넣기</summary><p class="hint">한 줄에 하나씩: 대학,학과,정원,군,색 (예: 세종대,자유전공학부,40,다,노랑)</p><textarea id="paste"></textarea><div class="acts"><button id="usePaste">붙여넣은 데이터 사용</button></div></details>
+  <details><summary>내장 조사 자료 (2026-12-09 기준)</summary><div class="kb" id="kb"></div></details>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SID0='1S1HP4fRWEKcOWIBDkjsgkkKIAfnsSLKX0Kb-LENjUyg';
+const PROB={진초:.85,연초:.62,노랑:.33,분홍:.15,빨강:.08};
+const COLS={진초:'#2fbf71',연초:'#a7e37a',노랑:'#ffd54a',분홍:'#ffb3c7',빨강:'#ff6b6b'};
+const ALIAS={에리카:'한양에',ERICA:'한양에',erica:'한양에',한양에리카:'한양에',한양대에리카:'한양에',한양대ERICA:'한양에',한양ERICA:'한양에',건대:'건국',항공대:'항공',한국항공대:'항공',한국항공:'항공',한국항공대학교:'항공',단대:'단국',연대:'연세',고대:'고려',서강대:'서강',외대:'한국외국어'};
+const KB=[
+['세종','자유전공(다): 국35 수35 영20 탐10(2과목 변표), 표점. 영어 1~3등급 200/198/196, 한국사 4등급 9.8. 2026 컷 70% 711.62·50% 713.11, 44명·14.5:1·충원 89. 공학계열 국20 수35 영25 탐20. 성적불량 제적 없음, 최소 6학점, 신입생 1년 휴학 불가.'],
+['가천','2027 일반1: 국·수 중 우수 40%·30%, 영어·탐구(1과목) 중 우수 20%·10%, 백분위. 학고 후 복귀 학기 평점 요건 있음, 최소 12학점, 수강포기 2과목(W). 복수전공 성적요건 없음(일부 학과 제한). 인공지능학과=AI중심대학 핵심.'],
+['항공대','공과대학(가)·AI융합대학(나) 각 57명: 국20 수35 영20 탐25(상위 1과목), 표점, 과탐 5% 가산. 자유전공(다): 공학28·이학23·사회4, 이학·사회는 과탐 가산 없음. 무전공 입학, 2학년 전공 선택(인원 제한 없음), 복수전공 의무. 휴학·학고 규정 미확인.'],
+['건국','수리중심(B): 국30 수40 탐20(2과목 변표) 영10, 국·수 표점. 언어중심(A): 국40 수30. 영어 3등급 194. 70%컷(국수탐 백분위 평균) 최근: 국제무역 87.3/88.3/87.0(가), 응통 88.3/89.0/90.2(나, 경쟁률 3.8→7.7), 경영 87.7/91.5/90.7(나), 경제 88.0/81.0/90.8(나), KU자전 91.7(가). 원서 마감 1/7 17:00.'],
+['단국','1학년 2학기 휴학 가능. 다전공에서 SW융합학부·인공지능학과 제외(컴공·소프트웨어는 가능). 탐구 비중 큰 편.'],
+['국민','자유전공A(가 120)·미래융합A(나 146): 국40 수30 영10 탐20, 가산 없음. 자유전공B·미래융합B(자연): 국30 수40 영10 탐20, 미적·기하·과탐 과목당 표점 5% 가산이라 확통·사탐에 불리. 반수 학칙: 이전 조사로는 1학년 휴학 불가·연속 3회 학고 시 제적·신입생 자동배정 과목 삭제 불가였으나, 1학년 2학기 일반휴학이 가능하다는 다른 의견도 있어 학사팀 확인 필요.'],
+['명지','0학점이어도 제적 아닌 학고, 1학년 2학기 휴학 가능. 탐구 1과목 백분위.'],
+['광운','국20 수35 영25, 자율전공(자연, 다) 257명 대량 모집.']
+];
+$('kb').innerHTML=KB.map(k=>`<p><b>${esc(k[0])}</b> ${esc(k[1])}</p>`).join('');
+for(const g of [1,2,3,4,5,6,7,8,9]){$('engG').insertAdjacentHTML('beforeend',`<option>${g}</option>`);$('hisG').insertAdjacentHTML('beforeend',`<option>${g}</option>`)}
+
+const FIELDS=['snps','minCap','exs','one','aggs','exkw','korS','korP','matS','matP','t1n','t1S','t1P','t2n','t2S','t2P','matSel','engG','hisG','korSel','schools','kw','sid'];
+const DEF={korS:'',korP:'',matS:'',matP:'',t1n:'탐구1',t1S:'',t1P:'',t2n:'탐구2',t2S:'',t2P:'',matSel:'확통',engG:'3',hisG:'4',korSel:'언매',schools:'세종, 건국, 동국, 숭실, 국민, 한양, 항공대, 가천, 단국, 광운',kw:'자유전공, 인공지능, AI, 컴퓨터, 통계',aggs:'세종, 국민, 광운',snps:'건국, 국민',exs:'가천',minCap:'8',one:'항공대',exkw:'창의소프트, 디자인, 애니메이션, 미술, 연극, 영화, 음악, 체육',sid:SID0};
+const CHK=['noX','noStd'];
+function getState(){const s={};for(const f of FIELDS)s[f]=$(f).value;for(const c of CHK)s[c]=$(c).checked;return s}
+function setState(s){for(const f of FIELDS)if(s[f]!=null)$(f).value=s[f];for(const c of CHK)if(s[c]!=null)$(c).checked=!!s[c]}
+setState(DEF);
+try{const l=localStorage.getItem('jeongsi-v1');if(l)setState(JSON.parse(l))}catch(e){}
+
+let rows=[],style='bal',result=null;
+const nk=s=>{const k=String(s||'').replace(/\s/g,'').replace(/대학교$/,'').replace(/대$/,'');return /항공/.test(k)?'항공':k};
+const DISP={항공:'항공대',한양에:'한양대 ERICA'};const disp=k=>DISP[k]||k+'대';
+function color(s){s=String(s||'');if(!s.trim())return'미정';if(/진초|찐초/.test(s))return'진초';if(/연초|연그린|연녹|연두/.test(s))return'연초';if(/노랑/.test(s))return'노랑';if(/분홍/.test(s))return'분홍';if(/빨강/.test(s))return'빨강';return''}
+function gun(s){s=String(s||'').trim();return['가','나','다'].includes(s)?s:'이월'}
+function parse(vals,hasOp){const out=[];let last='';for(const r of vals||[]){if(!r)continue;const b=String(r[1]||'').trim();if(b)last=b;const dept=String(r[2]||'').trim();if(!dept||!last)continue;out.push({uni:disp(nk(last)),key:nk(last),dept,cap:String(r[3]||'').trim(),gun:gun(r[4]),col:color(r[5]),op:hasOp?String(r[9]||'').trim():'',op2:hasOp?String(r[10]||'').trim():'',tr:trackOf(dept,r[6],r[7])})}return out}
+let S1=[],S2=[],S3=[],S4=[],track='통합';
+function trackOf(d,k,m){d=String(d||'');if(/인문/.test(d))return'문과';if(/자연/.test(d))return'이과';const a=parseFloat(k),b=parseFloat(m);if(a&&b){if(a>b)return'문과';if(b>a)return'이과'}return'공통'}
+const f4=x=>{const n=parseFloat(x);return isNaN(n)?null:n};
+function p4(s,ok,ex,so){if([s,ok,ex,so].some(v=>v==null)||!ok)return null;if(s>=ok)return Math.min(.97,.8+.17*(s-ok)/(2*Math.max(ok-ex,.5)));if(s>=ex)return .5+.3*(s-ex)/Math.max(ok-ex,1e-6);if(s>=so)return .2+.3*(s-so)/Math.max(ex-so,1e-6);return Math.max(.01,.2-.19*(so-s)/(3*Math.max(ex-so,.5)))}
+function col4(t){t=String(t||'');if(/적정/.test(t)&&/이상/.test(t))return'진초';if(/예상/.test(t)&&/이상/.test(t))return'연초';if(/소신/.test(t)&&/이상/.test(t))return'노랑';if(/미만/.test(t))return'빨강';return'미정'}
+function parse4(vals){const out=[];for(const r of vals||[]){if(!r||!r[2])continue;const uni=String(r[25]||r[1]||'').trim();if(!uni||/^★/.test(uni))continue;const s=f4(r[4]),ok=f4(r[9]),ex=f4(r[10]),so=f4(r[11]);out.push({uni:disp(nk(uni)),key:nk(uni),dept:String(r[2]).trim(),cap:String(r[27]||'').trim(),gun:gun(r[26]),col:col4(r[3]),op:'',op2:'',s,ok,ex,so,p4:p4(s,ok,ex,so),tr:({인문:'문과',자연:'이과',공통:'공통'})[String(r[30]||'').trim()]||trackOf(String(r[2]),null,null),mix:`국${r[45]||''} 수${r[46]||''} 탐${r[47]||''} · 탐구${r[41]||''}과목 · ${r[36]||''}`})}return out}
+function merge(){const m=new Map();for(const r of S1)m.set(r.key+'|'+r.dept+'|'+r.gun,{...r});for(const r of [...S3,...S2,...S4]){const k=r.key+'|'+r.dept+'|'+r.gun;const o=m.get(k);m.set(k,o?{...o,...(r.p4!=null?{s:r.s,ok:r.ok,ex:r.ex,so:r.so,p4:r.p4,mix:r.mix,uni:o.uni,tr:r.tr}:{}),col:(r.col&&r.col!=='미정')?r.col:o.col,cap:r.cap||o.cap,op:o.op||r.op,op2:o.op2||r.op2}:{...r})}rows=[...m.values()];compute()}
+
+function prefIdx(key,list){for(let i=0;i<list.length;i++){const k=list[i];if(key.includes(k)||k.includes(key))return i}return -1}
+function cands(){
+  const st=getState();
+  const list=st.schools.split(/[,，\n]/).map(x=>x.trim()).filter(Boolean).map(x=>{const a=ALIAS[x.replace(/\s/g,'')];return a||nk(x)});
+  const kws=st.kw.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+  const exk=(st.exkw||'').split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+  const aggL0=toList((st.aggs||'')+','+(st.snps||''));
+  const out=[],skip=new Set();
+  for(const r of rows){
+    if(track!=='통합'&&r.tr&&r.tr!=='공통'&&r.tr!==track)continue;
+    let idx=list.length?prefIdx(r.key,list):0;if(idx<0&&aggL0.length&&prefIdx(r.key,aggL0)>=0)idx=list.length;if(idx<0){skip.add(r.uni);continue}
+    if(exk.some(k=>r.dept.includes(k)))continue;
+    const c=(r.op||r.op2).charAt(0);
+    if(st.noX&&c==='✕')continue;
+    if(st.noStd&&/2<표준점수>|2\s*<표준/.test(r.dept))continue;
+    const cap=parseFloat(r.cap)||0;if(cap&&cap<(parseFloat(st.minCap)||0))continue;
+    let u=Math.max(.4,1-.12*idx);if(cap&&cap<15)u-=.05;if(cap>=40)u+=.04;
+    if(kws.some(k=>r.dept.toLowerCase().includes(k.toLowerCase())))u+=.1;
+    u+=c==='◎'?.1:c==='○'?.03:c==='△'?-.08:0;
+    out.push({...r,u:+u.toFixed(3),p:r.p4!=null?r.p4:(PROB[r.col]||0)})
+  }
+  const sk=[...skip].filter(Boolean);$('skipped').textContent=sk.length?'목록에 없어 조합에서 빠진 학교: '+sk.join(', '):'';
+  return out
+}
+const LAMBDA={safe:3,bal:1,agg:.25};
+function evalCombo(cs,k){const a=cs.filter(Boolean).sort((x,y)=>y[k]-x[k]);let rem=1,ev=0;const parts=[];for(const c of a){const pr=rem*c.p;parts.push({c,pr});ev+=pr*c[k];rem*=1-c.p}return{ev,none:rem,parts}}
+const DESC=[
+[/의료인공지능|의공/,'의료와 공학·AI의 결합 · 디지털 헬스 성장 분야'],
+[/AI융합대학/,'무전공 입학 후 인공지능·컴공·반도체·항공전자·로봇 중 선택 · AI와 항공·방산의 결합이라 전망 밝음'],
+[/^공과대학$/,'무전공 입학 후 항공·우주·기계·소재 중 선택 · 방산·우주 인력 부족으로 수요 견조'],
+[/공과계열|IT계열|첨단융합계열|자연생명계열/,'계열 단위로 뽑고 입학 후 학과 배정 · 들어간 뒤 원하는 학과로 갈 수 있는지 확인 필요'],
+[/자유전공|자율전공|LIONS|퇴계|광역|미래융합/,'무전공으로 1년 탐색 후 전공 선택 · 진로를 늦게 정할 수 있는 게 장점'],
+[/융합전공학부|열린전공|프런티어/,'단과대 안에서 1년 탐색 후 전공 선택 · 선택 가능한 학과 범위 확인 필요'],
+[/모빌리티/,'자동차·전기차·자율주행 · 모빌리티 전환으로 성장'],
+[/재료/,'금속·반도체·전자 소재 · 소재·부품 산업 수요 꾸준'],
+[/산업시스템/,'생산·물류 최적화와 데이터 · 제조·컨설팅·IT 기획 진출'],
+[/국방/,'국방 시스템과 디지털 기술 · 방산·군 연계'],
+[/금융|회계/,'금융·회계 · 금융권·회계사·세무사 진출'],
+[/부동산|도시계획/,'부동산·도시계획 · 부동산·금융·공공 진출'],
+[/제약/,'의약품 개발·생산 공정 · 바이오·제약 산업 수요'],
+[/벤처|중소기업/,'창업·중소기업 경영 · 스타트업·기업 실무'],
+[/사회복지/,'사회복지 · 복지기관·공공 분야'],
+[/지리/,'지리·공간정보 · 공간데이터·공공·교직'],
+[/호텔|관광/,'호텔·관광 경영 · 서비스 산업'],
+[/국제학|일본학|기독교|불교/,'지역학·종교학 · 복수전공 결합 권장'],
+[/의예|약학|수의/,'의약학 계열 · 면허 직역'],
+[/항공운항/,'조종사 양성 · 항공사 조종사 수요, 신체검사 필요'],
+[/항공경영|항공·경영/,'무전공 입학 후 항공교통·물류·경영 등 선택 · 항공·물류 산업 진출'],
+[/보험계리/,'보험 수리·리스크 계산 · 계리사 자격과 연결, 꾸준한 고수요'],
+[/AI건축/,'건축 설계에 AI를 접목한 신설 융합 학과 · 아직 졸업 실적 없음'],
+[/빅데이터.*경영|경영정보/,'데이터 분석과 경영의 결합 · 기업 데이터·IT 기획 수요'],
+[/인공지능|AI|지능정보|지능형시스템|양자지능/,'AI 모델·머신러닝 개발 · 수요 최상위, 경쟁도 큼'],
+[/컴퓨터|소프트웨어|SW|클라우드/,'프로그래밍·시스템·서비스 개발 · 전 산업 수요, 신입 시장은 AI로 경쟁 심화'],
+[/데이터|통계/,'통계·데이터 분석 · AI의 기초, 코딩과 결합하면 금융·보험·IT에서 강함'],
+[/보안|정보보호/,'해킹 대응·보안 시스템 · AI 보안 수요 급증'],
+[/반도체/,'칩 설계·소자·공정 · 국가전략산업, 업황 주기 영향 있음'],
+[/로봇/,'로봇 설계·제어(피지컬 AI) · 자동화 확산으로 성장'],
+[/항공|우주|드론|자율주행/,'항공기·드론·자율주행 시스템 · 방산·우주·UAM 성장 분야'],
+[/전자|전기|ICT|정보통신|모바일|통신|네트워크/,'회로·전력·통신 시스템 · 반도체·전력망·통신 수요 견조'],
+[/산업경영|산업공학|산업정보/,'생산·물류 최적화와 데이터 · 제조·컨설팅·IT 기획 진출'],
+[/기계|스마트팩토리/,'기계 설계·열유체·제조 · 제조·방산·모빌리티 전반에서 꾸준한 수요'],
+[/배터리|화학공학|화공|에너지/,'화학공정·배터리·에너지 소재 · 2차전지·에너지 전환 수요, 업황 변동 있음'],
+[/소재|고분자|나노/,'금속·고분자·반도체 소재 · 소재·부품 산업 수요 꾸준'],
+[/바이오|생명|신약|의약|생물/,'생명과학·신약·바이오공정 · 장기 성장 분야, 대학원 진학 비중 높음'],
+[/양자/,'양자정보·양자기술 · 신생 분야, 대학원 중심'],
+[/원자력/,'원전·SMR 기술 · 원전 정책 수혜'],
+[/건축/,'건축 설계·시공 · 건설 경기 영향이 큼'],
+[/건설|토목|인프라/,'토목·도시 인프라 · 공공기관·건설사 수요, 경기 민감'],
+[/환경|기후/,'환경공학·기후 대응 · 탄소중립 정책 수요'],
+[/해양|조선/,'해양·조선 공학 · 조선 호황, 근무지 지방 비중 큼'],
+[/교통|물류/,'교통 체계·물류 최적화 · 물류·스마트시티 수요'],
+[/수학/,'순수·응용수학 · 데이터·금융·교직 진출, 복수전공 결합 권장'],
+[/물리|천문/,'물리·천문 기초과학 · 대학원·연구직 중심'],
+[/화학/,'기초 화학 · 소재·제약 연구, 대학원 비중 큼'],
+[/간호|치료|방사선|응급|치위생|보건|재활|운동/,'보건의료 · 면허 기반의 안정적 취업'],
+[/식품|영양|산림|동물|식량|농/,'식품·농생명 · 식품·바이오 산업 진출'],
+[/무역|통상|국제경영|비즈니스|Business/,'국제거래·통상 · 수출기업·물류·금융 진출'],
+[/경영/,'재무·마케팅·인사 등 경영 전반 · 진로 폭 넓음, 복수전공 결합이 경쟁력'],
+[/경제/,'경제 이론·분석 · 금융·공공 진출, 데이터 역량 결합 시 강함'],
+[/행정/,'행정·공공정책 · 공무원·공기업 진출'],
+[/정치|외교/,'정치·외교 · 공공기관·언론·국제기구'],
+[/법/,'법학 기초 · 로스쿨·공무원·기업법무'],
+[/미디어|광고|커뮤니케이션|콘텐츠|홍보/,'미디어·광고·콘텐츠 기획 · 플랫폼 변화가 빠른 분야'],
+[/교육/,'교사 양성(사범) · 임용 경쟁 치열'],
+[/심리|상담/,'심리·상담 · 대학원 진학이 필요한 경우가 많음'],
+[/사회학|인류/,'사회조사·문화 연구 · 리서치·정책·마케팅 진출'],
+[/사학|역사|철학|국어|국문|영어|영문|어문|중문|일어|독어|불어|러시아|유라시아|동아시아|문화|인문|영미/,'어문·인문학 · 복수전공 결합 권장']
+];
+function descOf(d){d=String(d||'');for(const [re,t] of DESC)if(re.test(d))return t;return'학과 정보 확인 필요'}
+const cid=c=>c?c.key+'|'+c.dept+'|'+c.gun:'-';
+function toList(t){return String(t||'').split(/[,，]/).map(x=>x.trim()).filter(Boolean).map(x=>ALIAS[x.replace(/\s/g,'')]||nk(x))}
+function pickTop(arr,sc,n){const out=[];for(const x of arr.slice().sort((a,b)=>sc(b)-sc(a))){if(out.every(o=>o.combo.filter((c,i)=>cid(c)!==cid(x.combo[i])).length>=2))out.push(x);if(out.length>=n)break}return out}
+function compute(){
+  const all=cands(),st=getState();
+  const aggL=toList(st.aggs),exL=toList(st.exs),oneL=toList(st.one),snL=toList(st.snps);
+  const inAgg=c=>c&&aggL.length&&prefIdx(c.key,aggL)>=0;
+  const inSn=c=>c&&snL.length&&prefIdx(c.key,snL)>=0;
+  const snNeed=Math.min(2,snL.length);
+  const snCov=cs=>snL.filter(k=>cs.some(c=>c&&(c.key.includes(k)||k.includes(c.key)))).length;
+  const by={가:[],나:[],다:[]};
+  for(const c of all)if(by[c.gun]&&c.p>=.05&&!(exL.length&&prefIdx(c.key,exL)>=0)){c.ua=c.u+(inAgg(c)?.3:0);c.us=c.u+(inSn(c)?.4:0);by[c.gun].push(c)}
+  for(const g in by){by[g].sort((a,b)=>b.u*b.p+b.p*.2-(a.u*a.p+a.p*.2));const top=by[g].slice(0,30);for(const c of by[g])if(inAgg(c)&&!top.includes(c)&&top.filter(inAgg).length<15)top.push(c);for(const c of by[g])if(inSn(c)&&!top.includes(c)&&top.filter(inSn).length<12)top.push(c);by[g]=top;by[g].push(null)}
+  const arr=[];
+  const tooMany=cs=>oneL.some(k=>cs.filter(c=>c&&(c.key.includes(k)||k.includes(c.key))).length>1);
+  for(const a of by.가)for(const b of by.나)for(const d of by.다){const cs=[a,b,d];if(tooMany(cs))continue;const x={combo:cs,e:evalCombo(cs,'u'),ea:evalCombo(cs,'ua'),na:cs.filter(inAgg).length};if(snNeed&&snCov(cs)>=snNeed)x.es=evalCombo(cs,'us');arr.push(x)}
+  const aggArr=arr.filter(x=>x.na>=2);
+  result={
+    safe:pickTop(arr,x=>x.e.ev-3*x.e.none,3).map(x=>({combo:x.combo,e:x.e})),
+    bal:pickTop(arr,x=>x.e.ev-1*x.e.none,3).map(x=>({combo:x.combo,e:x.e})),
+    agg:pickTop(aggArr.length?aggArr:arr,x=>x.ea.ev-.25*x.ea.none,3).map(x=>({combo:x.combo,e:x.ea})),
+    snipe:pickTop(arr.filter(x=>x.es),x=>x.es.ev-1*x.es.none,3).map(x=>({combo:x.combo,e:x.es}))
+  };
+  renderTable(all);renderRes();uniTab()
+}
+function ticket(g,c){
+  if(!c)return`<div class="tk empty"><div class="gun">${g}군</div><div class="u" style="margin-top:20px">비움</div></div>`;
+  const op=c.op||c.op2||'';
+  return`<div class="tk"><div class="gun">${g}군<span class="chip c-${esc(c.col)}">${esc(c.col)} ${Math.round(c.p*100)}%</span></div><div class="u">${esc(c.uni)}</div><div class="d">${esc(c.dept)}</div><div class="meta">정원 ${esc(c.cap||'-')}명<span class="tr">${esc(c.tr||'공통')}</span>${c.ex!=null?` · 내 ${esc(c.s)} / 예상 ${esc(c.ex)} / 소신 ${esc(c.so)}`:''}</div><div class="desc">${esc(descOf(c.dept))}</div>${op?`<div class="op">${esc(op.length>60?op.slice(0,60)+'…':op)}</div>`:''}</div>`
+}
+const SEG=['#8fd3ff','#5aa9e6','#2f78c4'];
+function renderRes(){
+  for(const b of document.querySelectorAll('#stabs button'))b.setAttribute('aria-pressed',b.dataset.s===style);
+  $('resTitle').textContent=(track==='통합'?'':track+' ')+{safe:'안정',bal:'균형',agg:'공격',snipe:'스나'}[style]+' 조합 3안';
+  $('aggNote').hidden=!(style==='agg'||style==='snipe');$('aggNote').textContent=style==='snipe'?`스나 조합은 '스나 학교'(${getState().snps})를 각각 한 장 이상 넣고, 남은 자리는 합격 가능성이 높은 카드로 채웁니다. 스나 카드는 빵꾸(지원자 감소)가 나야 붙는 경우가 많습니다.`:"공격 조합은 '공격 우선 학교'를 두 장 이상 넣고, 그 학교들에 가점을 줘서 고릅니다.";
+  const L=result&&result[style];
+  if(!L||!L.length){$('opts').innerHTML='<div class="tk empty"><div class="u">시트를 읽는 중이거나 조건에 맞는 학과가 없습니다.</div></div>';return}
+  $('opts').innerHTML=L.map((r,k)=>{const [a,b,d]=r.combo;
+    const segs=r.e.parts.map((p,i)=>({w:p.pr,col:SEG[i]||'#2f78c4',lab:`${p.c.uni} ${p.c.dept}`}));segs.push({w:r.e.none,col:'#ff5c8a',lab:'전부 탈락'});
+    return`<div class="opt"><div class="oh"><b>${k+1}안</b><span class="num">한 곳 이상 합격 <b>${Math.round((1-r.e.none)*100)}%</b> · 셋 다 탈락 <b class="pk">${Math.round(r.e.none*100)}%</b></span></div>
+    <div class="tickets">${ticket('가',a)+ticket('나',b)+ticket('다',d)}</div>
+    <div class="dist"><div class="bar">${segs.map(s=>`<span style="width:${(s.w*100).toFixed(1)}%;background:${s.col}" title="${esc(s.lab)}"></span>`).join('')}</div><div class="legend">${segs.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)} <b class="num">${Math.round(s.w*100)}%</b></span>`).join('')}</div></div></div>`}).join('');
+}
+function renderTable(all){
+  const main=all.filter(r=>r.gun!=='이월').sort((x,y)=>x.gun.localeCompare(y.gun)||y.u*y.p-x.u*x.p);
+  $('cnt').textContent=`${main.length}개 · 전체 ${rows.length}개 중`;
+  const tr=r=>`<tr><td>${esc(r.gun)}</td><td>${esc(r.uni)}</td><td>${esc(r.dept)}</td><td class="n num">${esc(r.cap)}</td><td><span class="chip c-${esc(r.col)}">${esc(r.col)}</span></td><td class="n num">${r.col==='미정'?'-':Math.round(r.p*100)+'%'}</td><td class="n num">${r.ex!=null?esc((r.s-r.ex).toFixed(1)):'-'}</td><td>${esc(r.op||r.op2||r.mix||'')}</td></tr>`;
+  $('tb').innerHTML=main.map(tr).join('')||'<tr><td colspan="8">조건에 맞는 학과가 없습니다.</td></tr>';
+  $('tbI').innerHTML=all.filter(r=>r.gun==='이월').map(tr).join('')||'<tr><td>없음</td></tr>';
+}
+function derived(){
+  const st=getState(),n=x=>parseFloat(x)||0;
+  const eng={1:200,2:198,3:196,4:194,5:170}[st.engG]||150;
+  const his={1:10,2:10,3:10,4:9.8,5:9.6,6:9.4,7:9.2,8:9,9:8.8}[st.hisG]||9.8;
+  const vt=p=>30+.4*n(p);
+  const sj=n(st.korS)/200*350+n(st.matS)/200*350+eng+(vt(st.t1P)+vt(st.t2P))/200*100+his;
+  const gap=sj-711.62;
+  $('derived').innerHTML=`<div><div class="v num">${sj.toFixed(1)}</div><div class="k">세종 자전 환산 (탐구 변표 추정)</div></div><div><div class="v num" style="color:${gap<0?'var(--pink)':'var(--g2)'}">${gap>0?'+':''}${gap.toFixed(1)}</div><div class="k">작년 70% 컷 대비</div></div><div><div class="v num">${(n(st.t1P)-n(st.t2P)).toFixed(0)}</div><div class="k">탐구 두 과목 백분위 차이</div></div>`;
+}
+
+let docRef=null,saving=false,pending=false,lastSaved='';
+async function save(){
+  const st=getState();const js=JSON.stringify(st);
+  try{localStorage.setItem('jeongsi-v1',js)}catch(e){}
+  if(!docRef||js===lastSaved){if(!docRef)$('stSave').textContent='이 브라우저에 저장';return}
+  if(saving){pending=true;return}
+  saving=true;
+  try{await docRef.set({...st,savedAt:Date.now()});lastSaved=js;$('stSave').textContent='저장됨';$('stSave').className='pill ok'}catch(e){$('stSave').textContent='저장 실패';$('stSave').className='pill bad'}
+  saving=false;if(pending){pending=false;save()}
+}
+let tmr=null;
+function onEdit(){derived();clearTimeout(tmr);tmr=setTimeout(()=>{save();compute()},700)}
+document.querySelector('.inputs').addEventListener('input',onEdit);
+document.querySelector('.inputs').addEventListener('change',onEdit);
+$('run').addEventListener('click',()=>{compute();save()});
+$('save').addEventListener('click',save);
+for(const b of document.querySelectorAll('#stabs button'))b.addEventListener('click',()=>{style=b.dataset.s;renderRes()});
+for(const b of document.querySelectorAll('#ttabs button'))b.addEventListener('click',()=>{track=b.dataset.t;for(const x of document.querySelectorAll('#ttabs button'))x.setAttribute('aria-pressed',x.dataset.t===track);compute()});
+$('usePaste').addEventListener('click',()=>{const v=$('paste').value.split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(a=>a.length>=5).map(a=>['',a[0],a[1],a[2],a[3],a[4]]);S2=parse(v,false);merge();$('stSheet').textContent='붙여넣은 데이터';$('stSheet').className='pill ok'});
+
+let utab='세종';
+function uniTab(){
+  for(const b of document.querySelectorAll('#utabs button'))b.setAttribute('aria-pressed',b.dataset.u===utab);
+  const st=getState();const exk=(st.exkw||'').split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+  const L=rows.filter(r=>r.key.includes(utab)&&!exk.some(k=>r.dept.includes(k))&&!(st.noStd&&/2<표준/.test(r.dept))).map(r=>({...r,pp:r.p4!=null?r.p4:(PROB[r.col]||0)}));
+  const item=r=>{const gapS=r.so!=null?(r.s-r.so):null,gapE=r.ex!=null?(r.s-r.ex):null;
+    const m=[`정원 ${r.cap||'-'}명`];if(gapE!=null)m.push(`예상까지 ${gapE>=0?'+':''}${gapE.toFixed(1)}`);if(gapS!=null)m.push(`소신까지 ${gapS>=0?'+':''}${gapS.toFixed(1)}`);if(r.mix)m.push(r.mix);
+    return`<div class="ui"><span class="g">${esc(r.gun)}</span><div><div class="t">${esc(r.dept)}</div><div class="m">${esc(m.join(' · '))}</div></div><div class="pc num"><b>${Math.round(r.pp*100)}%</b><span class="chip c-${esc(r.col)}">${esc(r.col)}</span></div></div>`};
+  const orank=r=>({'◎':3,'○':2,'△':1,'✕':0}[(r.op||r.op2||'').charAt(0)]??1.5);
+  const hi=L.filter(r=>r.pp>=.2).sort((a,b)=>(b.pp-a.pp)||(orank(b)-orank(a))||((+b.cap||0)-(+a.cap||0))).slice(0,12);
+  const sn=L.filter(r=>r.pp>=.05&&r.pp<.2).sort((a,b)=>((b.so!=null?b.s-b.so:-99)+Math.min(+b.cap||0,60)/30)-((a.so!=null?a.s-a.so:-99)+Math.min(+a.cap||0,60)/30)).slice(0,10);
+  $('uHigh').innerHTML=hi.map(item).join('')||'<p class="hint">이 학교는 20% 이상인 학과가 없습니다. 오른쪽 스나 후보를 보세요.</p>';
+  $('uNote').textContent=L.length&&L.every(r=>r.p4==null)?'이 학교는 시트4에 없어 고속성장 색으로 어림한 확률입니다 (점수 차이는 표시되지 않음). 같은 확률이면 의견(◎>○>△)과 정원 순으로 정렬합니다.':'';
+  $('uSnipe').innerHTML=sn.map(item).join('')||'<p class="hint">해당 구간 학과가 없습니다.</p>';
+}
+for(const b of document.querySelectorAll('#utabs button'))b.addEventListener('click',()=>{utab=b.dataset.u;uniTab()});
+function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(f);f=''}else if(ch=='\n'){row.push(f);out.push(row);row=[];f=''}else if(ch!='\r')f+=ch}if(f||row.length){row.push(f);out.push(row)}return out}
+async function getSheet(sid,name,range){const u=`https://docs.google.com/spreadsheets/d/${encodeURIComponent(sid)}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(name)}&range=${range}`;const r=await fetch(u);if(!r.ok)throw new Error(r.status);const t=await r.text();if(/^\s*</.test(t))throw new Error('not shared');return parseCSV(t)}
+async function loadCSV(){
+  const sid=$('sid').value.trim()||SID0;let ok=0;
+  $('stSheet').textContent='시트 읽는 중';$('stSheet').className='pill';
+  const jobs=[['시트1','A3:K200',v=>S1=parse(v,true)],['시트2','A1:I300',v=>S2=parse(v,false)],['시트3','A1:K200',v=>S3=parse(v,true)],['시트4','A6:AY1500',v=>{S4=parse4(v);$('st4').textContent='시트4 '+S4.length+'개';$('st4').className='pill ok'}]];
+  await Promise.all(jobs.map(async([n,r,f])=>{try{f(await getSheet(sid,n,r));ok++}catch(e){if(n==='시트4'){$('st4').textContent='시트4 실패';$('st4').className='pill bad'}}}));
+  merge();
+  $('stSheet').textContent=ok?`시트 ${ok}/4 읽음`:'시트 읽기 실패 (링크 공유 확인)';$('stSheet').className='pill '+(ok?'ok':'bad');
+}
+const loadSheets=loadCSV;
+$('reload').addEventListener('click',loadSheets);
+
+
+derived();renderRes();
+$('stSave').textContent='이 브라우저에 저장';$('stSave').className='pill ok';$('stAi').hidden=true;
+loadCSV();
+}
+</script>
+</body>
+</html>
