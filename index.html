@@ -257,7 +257,9 @@
     .card-top-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
       margin-bottom: 0.9rem;
     }
 
@@ -270,9 +272,11 @@
       background-color: var(--orange-soft);
       color: var(--orange-deep);
       border: 1px solid var(--orange-border);
+      white-space: nowrap;
     }
 
     .lock-badge {
+      white-space: nowrap;
       font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 500;
@@ -614,6 +618,22 @@
         <div class="platform-card">
           <div>
             <div class="card-top-row">
+              <span class="tag-pill">MORNING BRIEF · 07:00</span>
+              <span class="lock-badge" data-ko="🔒 비밀번호 보호" data-en="🔒 Password Protected">🔒 비밀번호 보호</span>
+            </div>
+            <h3>Skylit Morning Dashboard</h3>
+            <p data-ko="매일 아침 7시 기준 코스피·코스닥·미국 증시, 금리·환율·원자재, 외국인 수급과 CNN 공포·탐욕 지수를 한 장으로 정리한 모닝 대시보드입니다." data-en="A one-page morning dashboard as of 7:00 AM KST covering KOSPI, KOSDAQ and U.S. markets, rates, FX, commodities, foreign investor flows and the CNN Fear &amp; Greed Index.">
+              매일 아침 7시 기준 코스피·코스닥·미국 증시, 금리·환율·원자재, 외국인 수급과 CNN 공포·탐욕 지수를 한 장으로 정리한 모닝 대시보드입니다.
+            </p>
+          </div>
+          <button type="button" class="open-link-btn" data-key="dashboard" data-title="Skylit Morning Dashboard">
+            <span data-ko="대시보드 보기 ↗" data-en="View Dashboard ↗">대시보드 보기 ↗</span>
+          </button>
+        </div>
+
+        <div class="platform-card">
+          <div>
+            <div class="card-top-row">
               <span class="tag-pill">AI RESEARCH &amp; BRIEFING</span>
               <span class="lock-badge" data-ko="🔒 비밀번호 보호" data-en="🔒 Password Protected">🔒 비밀번호 보호</span>
             </div>
@@ -724,6 +744,7 @@
     (function () {
       const PLATFORM_URLS = {
         intelligence: 'https://skylit-stock-intelligence-kmokanfihxrkepqgbvjkbk.streamlit.app/',
+        dashboard: 'https://claude.ai/artifact/RBhHTotz4ktn1Pai6cSxPj',
         report: 'https://claude.ai/artifact/T3oac6Q7SmCTMU7cCCVHJR'
       };
 
