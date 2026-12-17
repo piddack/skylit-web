@@ -507,8 +507,14 @@
       cursor: pointer;
     }
 
-    .btn-modal-submit:hover {
+    .btn-modal-submit:hover:not(:disabled) {
       background: var(--orange-hover);
+    }
+
+    .btn-modal-submit:disabled,
+    .modal-card input:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     @media (max-width: 680px) {
@@ -768,9 +774,16 @@
         pension: 'https://claude.ai/artifact/Sg4P4dSQE25GtbKfdPgwQE'
       };
 
-      const ACCESS_CODE = '1122';
+      // SHA-256 hex digest of access code
+      const ACCESS_CODE_SHA256 = 'b3282a2f2a28757b3a18ab833de16a9c54518c0b0cf493e3f0a7cf09386f326a';
+      const MAX_FAILED_ATTEMPTS = 5;
+      const LOCKOUT_SECONDS = 30;
+
       let currentLang = 'ko';
       let selectedKey = '';
+      let failedAttempts = 0;
+      let lockoutUntil = 0;
+      let lockoutTimer = null;
 
       const btnKo = document.getElementById('btnKo');
       const btnEn = document.getElementById('btnEn');
@@ -780,6 +793,47 @@
       const pwdErr = document.getElementById('pwdErr');
       const btnCancel = document.getElementById('btnCancel');
       const btnConfirm = document.getElementById('btnConfirm');
+
+      async function sha256Hex(text) {
+        if (window.crypto && window.crypto.subtle) {
+          const encoded = new TextEncoder().encode(text);
+          const hashBuffer = await window.crypto.subtle.digest('SHA-256', encoded);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        throw new Error('Web Crypto SHA-256 unavailable');
+      }
+
+      function getRemainingLockSeconds() {
+        return Math.max(0, Math.ceil((lockoutUntil - Date.now()) / 1000));
+      }
+
+      function syncLockoutState() {
+        const remaining = getRemainingLockSeconds();
+        const isLocked = remaining > 0;
+        pwdField.disabled = isLocked;
+        btnConfirm.disabled = isLocked;
+
+        if (isLocked) {
+          pwdErr.textContent =
+            currentLang === 'ko'
+              ? `입력 횟수를 초과했습니다. ${remaining}초 후 다시 시도해 주세요.`
+              : `Too many failed attempts. Please try again in ${remaining}s.`;
+        } else if (lockoutTimer) {
+          clearInterval(lockoutTimer);
+          lockoutTimer = null;
+          failedAttempts = 0;
+          pwdErr.textContent = '';
+          pwdField.focus();
+        }
+      }
+
+      function startLockout() {
+        lockoutUntil = Date.now() + LOCKOUT_SECONDS * 1000;
+        syncLockoutState();
+        if (lockoutTimer) clearInterval(lockoutTimer);
+        lockoutTimer = setInterval(syncLockoutState, 1000);
+      }
 
       function setLanguage(lang) {
         currentLang = lang;
@@ -792,6 +846,9 @@
         });
 
         pwdField.placeholder = lang === 'ko' ? '비밀번호 입력' : 'Enter password';
+        if (getRemainingLockSeconds() > 0) {
+          syncLockoutState();
+        }
       }
 
       btnKo.addEventListener('click', () => setLanguage('ko'));
@@ -802,9 +859,17 @@
           selectedKey = btn.getAttribute('data-key');
           modalHeading.textContent = btn.getAttribute('data-title');
           pwdField.value = '';
-          pwdErr.textContent = '';
+          if (getRemainingLockSeconds() > 0) {
+            syncLockoutState();
+          } else {
+            pwdErr.textContent = '';
+            pwdField.disabled = false;
+            btnConfirm.disabled = false;
+          }
           modal.classList.add('open');
-          setTimeout(() => pwdField.focus(), 50);
+          setTimeout(() => {
+            if (!pwdField.disabled) pwdField.focus();
+          }, 50);
         });
       });
 
@@ -813,20 +878,46 @@
         selectedKey = '';
       }
 
-      function handleVerify() {
-        if (pwdField.value.trim() === ACCESS_CODE) {
+      async function handleVerify() {
+        if (getRemainingLockSeconds() > 0) {
+          syncLockoutState();
+          return;
+        }
+
+        const inputVal = pwdField.value.trim();
+        let isValid = false;
+
+        try {
+          const inputHash = await sha256Hex(inputVal);
+          isValid = inputHash === ACCESS_CODE_SHA256;
+        } catch (err) {
+          pwdErr.textContent =
+            currentLang === 'ko'
+              ? '보안 검증을 지원하는 HTTPS 환경에서 접속해 주세요.'
+              : 'Please access over HTTPS to verify credentials.';
+          return;
+        }
+
+        if (isValid) {
+          failedAttempts = 0;
           const url = PLATFORM_URLS[selectedKey];
           closeModal();
           if (url && url.startsWith('http')) {
             window.open(url, '_blank', 'noopener,noreferrer');
           }
         } else {
-          pwdErr.textContent =
-            currentLang === 'ko'
-              ? '비밀번호가 올바르지 않습니다. 다시 확인해 주세요.'
-              : 'Incorrect password. Please try again.';
+          failedAttempts += 1;
           pwdField.value = '';
-          pwdField.focus();
+          if (failedAttempts >= MAX_FAILED_ATTEMPTS) {
+            startLockout();
+          } else {
+            const left = MAX_FAILED_ATTEMPTS - failedAttempts;
+            pwdErr.textContent =
+              currentLang === 'ko'
+                ? `비밀번호가 올바르지 않습니다. (남은 시도: ${left}회)`
+                : `Incorrect password. (${left} attempts remaining)`;
+            pwdField.focus();
+          }
         }
       }
 
