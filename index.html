@@ -761,14 +761,10 @@
 
   <script>
     (function () {
-      const PLATFORM_URLS = {
-        intelligence: 'https://skylit-stock-intelligence-kmokanfihxrkepqgbvjkbk.streamlit.app/',
-        dashboard: 'https://claude.ai/artifact/RBhHTotz4ktn1Pai6cSxPj',
-        report: 'https://claude.ai/artifact/T3oac6Q7SmCTMU7cCCVHJR',
-        pension: 'https://claude.ai/artifact/Sg4P4dSQE25GtbKfdPgwQE'
-      };
+      // 비밀번호와 링크는 OCI ADB(ORDS)에서 확인합니다. 이 페이지에는 저장하지 않습니다.
+      const ADB_HOST = 'https://DDH19KIEER9FFAW-SKYLIT.adb.ap-seoul-1.oraclecloudapps.com';
+      const AUTH_URL = ADB_HOST + '/ords/skylit/auth/verify';
 
-      const ACCESS_CODE = '1122';
       let currentLang = 'ko';
       let selectedKey = '';
 
@@ -813,20 +809,50 @@
         selectedKey = '';
       }
 
-      function handleVerify() {
-        if (pwdField.value.trim() === ACCESS_CODE) {
-          const url = PLATFORM_URLS[selectedKey];
-          closeModal();
-          if (url && url.startsWith('http')) {
-            window.open(url, '_blank', 'noopener,noreferrer');
+      function msg(ko, en) {
+        return currentLang === 'ko' ? ko : en;
+      }
+
+      async function handleVerify() {
+        const pwd = pwdField.value.trim();
+        if (!pwd || !selectedKey) return;
+        btnConfirm.disabled = true;
+        pwdErr.textContent = msg('확인 중…', 'Checking…');
+
+        // 팝업 차단을 피하려고 새 탭을 먼저 열어 두고, 확인되면 주소를 넣습니다.
+        const win = window.open('about:blank', '_blank');
+
+        try {
+          const res = await fetch(AUTH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ card: selectedKey, pwd: pwd })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (typeof data.url === 'string') data.url = data.url.trim().replace(/^@+/, '');
+
+          if (res.ok && data.ok && typeof data.url === 'string' && data.url.startsWith('https://')) {
+            closeModal();
+            if (win) {
+              win.opener = null;
+              win.location.href = data.url;
+            } else {
+              window.location.href = data.url;
+            }
+            return;
           }
-        } else {
-          pwdErr.textContent =
-            currentLang === 'ko'
-              ? '비밀번호가 올바르지 않습니다. 다시 확인해 주세요.'
-              : 'Incorrect password. Please try again.';
+
+          if (win) win.close();
+          pwdErr.textContent = res.status === 429
+            ? msg('틀린 횟수가 많아 10분간 잠겼습니다. 잠시 후 다시 시도해 주세요.', 'Too many attempts. Please try again in 10 minutes.')
+            : msg('비밀번호가 올바르지 않습니다. 다시 확인해 주세요.', 'Incorrect password. Please try again.');
           pwdField.value = '';
           pwdField.focus();
+        } catch (e) {
+          if (win) win.close();
+          pwdErr.textContent = msg('인증 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not reach the server. Please try again shortly.');
+        } finally {
+          btnConfirm.disabled = false;
         }
       }
 
