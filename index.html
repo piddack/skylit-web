@@ -257,6 +257,29 @@
       box-shadow: 0 8px 20px rgba(234, 88, 12, 0.08);
     }
 
+    /* Skylit Aegis: 두 칸을 다 쓰는 남색 카드 */
+    .platform-card.aegis {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 1.35rem;
+      align-items: center;
+      background: linear-gradient(135deg, #0f1d3d, #1b2c55);
+      border-color: #1b2c55;
+      border-bottom: 4px solid #f97316;
+      scroll-margin-top: 90px;
+    }
+    .aegis-shield { width: 64px; color: #fdba74; display: block; }
+    .platform-card.aegis h3 { color: #ffffff; }
+    .platform-card.aegis p { color: #dbe3f1; margin-bottom: 1rem; }
+    .platform-card.aegis .lock-badge { color: #cbd5e1; }
+    .platform-card.aegis .open-link-btn { color: #fdba74; }
+    .platform-card.aegis .open-link-btn:hover { color: #ffedd5; }
+    @media (max-width: 720px) {
+      .platform-card.aegis { grid-template-columns: 1fr; gap: 0.9rem; }
+      .aegis-shield { width: 48px; }
+    }
+
     .card-top-row {
       display: flex;
       justify-content: space-between;
@@ -729,6 +752,7 @@
       <div class="nav-right">
         <nav class="nav-menu">
           <a href="#platforms" data-ko="분석 플랫폼" data-en="Analytics Platforms">분석 플랫폼</a>
+          <a href="#aegis" data-ko="보안" data-en="Security">보안</a>
           <a href="#business" data-ko="주요 사업" data-en="Business">주요 사업</a>
           <a href="#overview" data-ko="기업 개요" data-en="Overview">기업 개요</a>
         </nav>
@@ -849,6 +873,26 @@
           <button type="button" class="open-link-btn" data-key="pension" data-title="Skylit Tax &amp; Pension Solution">
             <span data-ko="솔루션 보기 ↗" data-en="View Solution ↗">솔루션 보기 ↗</span>
           </button>
+        </div>
+
+        <div class="platform-card aegis" id="aegis">
+          <svg class="aegis-shield" viewBox="0 0 48 54" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M24 2 45 9v17c0 13-8.6 21.6-21 26C11.6 47.6 3 39 3 26V9z" stroke-width="3"/>
+            <path d="M15 27l7 7 12-14" stroke-width="4"/>
+          </svg>
+          <div>
+            <div class="card-top-row">
+              <span class="tag-pill">ACCESS SECURITY · DAILY 07:00</span>
+              <span class="lock-badge" data-ko="🔒 비밀번호 보호" data-en="🔒 Password Protected">🔒 비밀번호 보호</span>
+            </div>
+            <h3>Skylit Aegis</h3>
+            <p data-ko="스카이릿 플랫폼의 접속을 기록하고, 처음 보는 기기와 주소, 반복된 비밀번호 오류를 가려내는 접속 보안 관제입니다. 매일 아침 7시를 기준으로 하루 리포트를 정리합니다." data-en="Access security monitoring for Skylit platforms. It logs sign-ins, flags unfamiliar devices and addresses and repeated password failures, and compiles a daily report as of 7:00 AM KST.">
+              스카이릿 플랫폼의 접속을 기록하고, 처음 보는 기기와 주소, 반복된 비밀번호 오류를 가려내는 접속 보안 관제입니다. 매일 아침 7시를 기준으로 하루 리포트를 정리합니다.
+            </p>
+            <button type="button" class="open-link-btn" data-key="aegis" data-title="Skylit Aegis">
+              <span data-ko="보안 관제 보기 ↗" data-en="Open Aegis ↗">보안 관제 보기 ↗</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
