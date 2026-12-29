@@ -454,6 +454,9 @@
     .pw-line { width: 140px; height: 1px; margin: 8px auto 6px; background: linear-gradient(90deg, transparent, #f3cf97 50%, transparent); }
     .pw-box { margin-top: 38px; padding: 18px; border: 1px solid rgba(255,255,255,.13); border-radius: 18px; background: rgba(255,255,255,.055); box-shadow: 0 24px 60px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.1); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     .pw-box input { display: block; width: 100%; height: 46px; padding: 0 14px; border: 1px solid rgba(255,255,255,.14); border-radius: 11px; outline: none; background: rgba(4,8,28,.55); color: #f8fafc; font: 400 1rem 'Skylit Batang', 'Noto Sans KR', serif; caret-color: #fdba74; }
+    .pw-box input[hidden] { display: none; }
+    .pw-box input + input { margin-top: 10px; }
+    .pw-box input[hidden] + input { margin-top: 0; }
     .pw-box input::placeholder { color: #94a3c4; opacity: 1; font-size: .92rem; letter-spacing: .04em; }
     .pw-box input:focus { border-color: rgba(253,186,116,.85); box-shadow: 0 0 0 3px rgba(251,146,60,.18); }
     .modal-err { font-size: .8rem; line-height: 1.55; color: #fecaca; word-break: keep-all; }
@@ -910,7 +913,7 @@
   </footer>
 
   <!-- Password Modal -->
-  <link rel="stylesheet" href="login.css?v=1" />
+  <link rel="stylesheet" href="login.css?v=2" />
   <div id="pwdModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="">
     <div class="pw-dawn"></div>
     <button type="button" id="btnCancel" class="btn-modal-cancel" data-ko="← 홈으로" data-en="← Home">← 홈으로</button>
@@ -919,11 +922,12 @@
       <div class="pw-word" aria-hidden="true"></div>
       <div class="pw-line"></div>
       <div class="pw-name" aria-hidden="true"></div>
-      <div class="pw-box">
-        <input type="password" id="pwdField" placeholder="비밀번호" aria-label="비밀번호" autocomplete="off" />
+      <form class="pw-box" id="pwdForm">
+        <input type="text" id="idField" placeholder="아이디" aria-label="아이디" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" hidden />
+        <input type="password" id="pwdField" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password" />
         <div id="pwdErr" class="modal-err" role="status"></div>
-        <button type="button" id="btnConfirm" class="btn-modal-submit" data-ko="접속하기" data-en="Sign in">접속하기</button>
-      </div>
+        <button type="submit" id="btnConfirm" class="btn-modal-submit" data-ko="접속하기" data-en="Sign in">접속하기</button>
+      </form>
       <div class="pw-foot">
         <div data-ko="본 시스템은 유한회사 스카이릿의 자산이며, 인가된 사용자만 이용할 수 있습니다.&lt;br /&gt;무단 접근·복제·배포를 금하며, 접속 기록은 보안을 위해 저장됩니다." data-en="This system belongs to SKYLIT Ltd and is for authorized users only.&lt;br /&gt;Unauthorized use is prohibited. Access is logged for security.">본 시스템은 유한회사 스카이릿의 자산이며, 인가된 사용자만 이용할 수 있습니다.<br />무단 접근·복제·배포를 금하며, 접속 기록은 보안을 위해 저장됩니다.</div>
         <span>&copy; 2026 SKYLIT Ltd. All rights reserved.</span>
@@ -937,12 +941,17 @@
       const ADB_HOST = 'https://DDH19KIEER9FFAW-SKYLIT.adb.ap-seoul-1.oraclecloudapps.com';
       const AUTH_URL = ADB_HOST + '/ords/skylit/auth/verify';
 
+      const MODE_URL = ADB_HOST + '/ords/skylit/auth/mode';      // 사람별 계정이 켜져 있으면 200
+      const lastId = { get() { try { return localStorage.getItem('skylit_id') || ''; } catch (e) { return ''; } }, set(v) { try { localStorage.setItem('skylit_id', v); } catch (e) {} } };
+
       let currentLang = 'ko';
       let selectedKey = '';
 
       const btnKo = document.getElementById('btnKo');
       const btnEn = document.getElementById('btnEn');
       const modal = document.getElementById('pwdModal');
+      const pwdForm = document.getElementById('pwdForm');
+      const idField = document.getElementById('idField');
       const pwdField = document.getElementById('pwdField');
       const pwdErr = document.getElementById('pwdErr');
       const btnCancel = document.getElementById('btnCancel');
@@ -960,10 +969,24 @@
 
         pwdField.placeholder = lang === 'ko' ? '비밀번호' : 'Password';
         pwdField.setAttribute('aria-label', pwdField.placeholder);
+        idField.placeholder = lang === 'ko' ? '아이디' : 'ID';
+        idField.setAttribute('aria-label', idField.placeholder);
       }
 
       btnKo.addEventListener('click', () => setLanguage('ko'));
       btnEn.addEventListener('click', () => setLanguage('en'));
+
+      let idsReady = null;
+      function checkMode() {
+        // 계정 기능이 없으면 지금까지처럼 비밀번호 칸만 보입니다.
+        idsReady = idsReady || fetch(MODE_URL).then((r) => r.ok).catch(() => false).then((on) => {
+          idField.hidden = !on;
+          if (!on) idsReady = null;
+          return on;
+        });
+        return idsReady;
+      }
+      const focusFirst = () => (idField.hidden || idField.value ? pwdField : idField).focus();
 
       document.querySelectorAll('.open-link-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -976,7 +999,9 @@
           modal.scrollTop = 0;
           document.documentElement.classList.add('pw-open');
           history.pushState({ pw: 1 }, '');      // 휴대폰의 뒤로 가기로도 닫히게
-          setTimeout(() => pwdField.focus(), 50);
+          idField.value = lastId.get();
+          setTimeout(focusFirst, 50);
+          checkMode().then((on) => { if (on && modal.classList.contains('open') && !pwdField.value) focusFirst(); });
         });
       });
 
@@ -1000,6 +1025,7 @@
 
       async function handleVerify() {
         const pwd = pwdField.value.trim();
+        const uid = idField.hidden ? '' : idField.value.trim().toLowerCase();
         if (!pwd || !selectedKey) return;
         btnConfirm.disabled = true;
         pwdErr.classList.add('wait');
@@ -1012,12 +1038,13 @@
           const res = await fetch(AUTH_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ card: selectedKey, pwd: pwd })
+            body: JSON.stringify({ card: selectedKey, pwd: pwd, user_id: uid })
           });
           const data = await res.json().catch(() => ({}));
           if (typeof data.url === 'string') data.url = data.url.trim().replace(/^@+/, '');
 
           if (res.ok && data.ok && typeof data.url === 'string' && data.url.startsWith('https://')) {
+            if (uid) lastId.set(uid);
             if (win) {
               closeModal();
               win.opener = null;
@@ -1033,8 +1060,18 @@
           pwdErr.classList.remove('wait');
           pwdErr.textContent = data.error === 'locked_all'
             ? msg('틀린 시도가 너무 많아 전체 로그인이 잠겼습니다. 최대 1시간 뒤에 다시 시도해 주세요.', 'Sign-in is locked after too many attempts. Please try again within an hour.')
+            : data.error === 'locked_user'
+            ? msg('이 아이디로 틀린 횟수가 많아 30분간 잠겼습니다.', 'This ID is locked for 30 minutes after too many attempts.')
+            : data.error === 'no_access'
+            ? msg('이 앱을 열 권한이 없습니다. 관리자에게 요청해 주세요.', 'You do not have access to this app. Please ask the administrator.')
+            : data.error === 'expired'
+            ? msg('초기 비밀번호 기간(3일)이 지났습니다. 관리자에게 초기화를 요청해 주세요.', 'Your initial password has expired. Please ask the administrator to reset it.')
+            : data.error === 'need_id'
+            ? msg('아이디도 입력해 주세요.', 'Please enter your ID.')
             : res.status === 429
             ? msg('틀린 횟수가 많아 10분간 잠겼습니다. 잠시 후 다시 시도해 주세요.', 'Too many attempts. Please try again in 10 minutes.')
+            : uid
+            ? msg('아이디나 비밀번호가 올바르지 않습니다. 다시 확인해 주세요.', 'Incorrect ID or password. Please try again.')
             : msg('비밀번호가 올바르지 않습니다. 다시 확인해 주세요.', 'Incorrect password. Please try again.');
           pwdField.value = '';
           pwdField.focus();
@@ -1048,10 +1085,9 @@
       }
 
       btnCancel.addEventListener('click', closeModal);
-      btnConfirm.addEventListener('click', handleVerify);
-
-      pwdField.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !btnConfirm.disabled) handleVerify();
+      pwdForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!btnConfirm.disabled) handleVerify();
       });
 
       document.addEventListener('keydown', (e) => {
