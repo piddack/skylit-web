@@ -438,98 +438,43 @@
       color: var(--text-muted);
     }
 
-    /* Password Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 1rem;
-    }
+    /* 접속 화면: 밤하늘 전체 화면, 아래에서 지평선 빛이 떠오름. 로고와 글꼴은 login.css */
+    .pw-open { overflow: hidden; }
+    .modal-overlay { position: fixed; inset: 0; z-index: 999; display: none; overflow: hidden auto; padding: 0 24px; color: #f8fafc; font-family: 'Skylit Batang', 'Noto Sans KR', serif;
+      background: radial-gradient(120% 60% at 50% 108%, rgba(234,88,12,.38) 0%, rgba(124,45,18,.2) 26%, rgba(15,23,60,0) 60%), radial-gradient(90% 50% at 82% -6%, rgba(67,82,190,.34), rgba(15,23,60,0) 70%), linear-gradient(180deg, #060a1c 0%, #0b1233 52%, #131a4a 100%); }
+    .modal-overlay.open { display: block; animation: pwFade .45s ease-out both; }
+    .modal-overlay::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .75; animation: pwStar 7s ease-in-out infinite alternate;
+      background-image: radial-gradient(1px 1px at 12% 14%, #fff, transparent), radial-gradient(1px 1px at 28% 32%, rgba(255,255,255,.7), transparent), radial-gradient(1.4px 1.4px at 44% 9%, #ffe3c2, transparent), radial-gradient(1px 1px at 61% 21%, rgba(255,255,255,.8), transparent), radial-gradient(1px 1px at 78% 37%, rgba(255,255,255,.6), transparent), radial-gradient(1.4px 1.4px at 90% 12%, #fff, transparent), radial-gradient(1px 1px at 7% 46%, rgba(255,255,255,.5), transparent), radial-gradient(1px 1px at 94% 55%, rgba(255,255,255,.45), transparent); }
+    .pw-dawn { position: fixed; left: 50%; bottom: 0; width: max(190vw, 1500px); aspect-ratio: 1; border-radius: 50%; pointer-events: none; transform: translate(-50%, calc(100% - 13vh)); animation: pwDawn 1.7s cubic-bezier(.2,.7,.2,1) both;
+      background: linear-gradient(180deg, #0a1030 0%, #050816 12%); border-top: 1.5px solid rgba(255,214,170,.95); box-shadow: 0 -2px 14px rgba(255,170,90,.75), 0 -14px 60px rgba(234,88,12,.55), 0 -50px 140px rgba(234,88,12,.25), inset 0 22px 50px -14px rgba(251,146,60,.28); }
+    .modal-card { position: relative; max-width: 344px; margin: 0 auto; padding: 13vh 0 24px; text-align: center; animation: pwUp 1s .15s cubic-bezier(.2,.7,.2,1) both; }
+    .pw-art { width: 96px; height: 54px; margin: 0 auto 10px; opacity: .75; background: linear-gradient(200deg, #fff4dc, #f3cf97 45%, #d98a45); -webkit-mask: var(--art) center/100% 100% no-repeat; mask: var(--art) center/100% 100% no-repeat; }
+    .pw-word, .pw-name { margin: 0 auto; }
+    .pw-name { animation: pwFoil 7s ease-in-out infinite alternate; }
+    .pw-line { width: 140px; height: 1px; margin: 8px auto 6px; background: linear-gradient(90deg, transparent, #f3cf97 50%, transparent); }
+    .pw-box { margin-top: 38px; padding: 18px; border: 1px solid rgba(255,255,255,.13); border-radius: 18px; background: rgba(255,255,255,.055); box-shadow: 0 24px 60px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.1); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .pw-box input { display: block; width: 100%; height: 46px; padding: 0 14px; border: 1px solid rgba(255,255,255,.14); border-radius: 11px; outline: none; background: rgba(4,8,28,.55); color: #f8fafc; font: 400 1rem 'Skylit Batang', 'Noto Sans KR', serif; caret-color: #fdba74; }
+    .pw-box input::placeholder { color: #94a3c4; opacity: 1; font-size: .92rem; letter-spacing: .04em; }
+    .pw-box input:focus { border-color: rgba(253,186,116,.85); box-shadow: 0 0 0 3px rgba(251,146,60,.18); }
+    .modal-err { font-size: .8rem; line-height: 1.55; color: #fecaca; word-break: keep-all; }
+    .modal-err:not(:empty) { margin-top: 12px; }
+    .modal-err.wait { color: #fed7aa; }
+    .btn-modal-submit { width: 100%; height: 46px; margin-top: 14px; border: 0; border-radius: 11px; cursor: pointer; color: #fff; font: 400 .98rem 'Skylit Batang', 'Noto Sans KR', serif; letter-spacing: .06em; background: linear-gradient(100deg, #c2410c 0%, #ea580c 48%, #f08a3c 100%); box-shadow: 0 8px 24px rgba(234,88,12,.35), inset 0 1px 0 rgba(255,255,255,.28); }
+    .btn-modal-submit:hover { filter: brightness(1.08); }
+    .btn-modal-submit:disabled { opacity: .65; cursor: wait; }
+    .btn-modal-cancel { position: absolute; z-index: 2; top: 14px; left: 14px; min-height: 40px; padding: 0 10px; border: 0; background: none; cursor: pointer; color: rgba(226,232,240,.75); font: 400 .82rem 'Skylit Batang', 'Noto Sans KR', serif; }
+    .btn-modal-cancel:hover { color: #fff; }
+    .btn-modal-submit:focus-visible, .btn-modal-cancel:focus-visible { outline: 2px solid #fdba74; outline-offset: 2px; }
+    .pw-foot { margin: 22px -14px 0; font-size: .68rem; line-height: 1.8; color: #b7c1de; word-break: keep-all; }
+    .pw-foot span { display: block; margin-top: 4px; color: #a3aecf; }
+    @keyframes pwFade { from { opacity: 0; } }
+    @keyframes pwStar { from { opacity: .45; } to { opacity: .9; } }
+    @keyframes pwDawn { from { opacity: 0; transform: translate(-50%, calc(100% + 6vh)); } }
+    @keyframes pwUp { from { opacity: 0; transform: translateY(46px); } }
+    @keyframes pwFoil { from { background-position: 0 0; } to { background-position: 100% 0; } }
+    @media (max-height: 620px) { .modal-card { padding-top: 64px; } .pw-box { margin-top: 22px; } .pw-art { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .modal-overlay.open, .modal-overlay::before, .pw-dawn, .modal-card, .pw-name { animation: none; } }
 
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #ffffff;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 390px;
-      padding: 1.75rem;
-      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.2);
-      border-top: 4px solid var(--orange-deep);
-    }
-
-    .modal-card h3 {
-      font-size: 1.15rem;
-      color: var(--navy-brand);
-      margin-bottom: 0.45rem;
-    }
-
-    .modal-card p {
-      font-size: 0.88rem;
-      color: var(--text-sub);
-      margin-bottom: 1.15rem;
-    }
-
-    .modal-card input {
-      width: 100%;
-      padding: 0.72rem 0.95rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.98rem;
-      margin-bottom: 0.5rem;
-      outline: none;
-    }
-
-    .modal-card input:focus {
-      border-color: var(--orange-deep);
-      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
-    }
-
-    .modal-err {
-      color: #dc2626;
-      font-size: 0.82rem;
-      min-height: 1.15rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .modal-btns {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.55rem;
-    }
-
-    .btn-modal-cancel {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: var(--text-sub);
-      padding: 0.58rem 1rem;
-      border-radius: 7px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-modal-submit {
-      background: var(--orange-deep);
-      border: none;
-      color: #ffffff;
-      padding: 0.58rem 1.2rem;
-      border-radius: 7px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-modal-submit:hover {
-      background: var(--orange-hover);
-    }
 
 
     /* Security Highlight */
@@ -965,17 +910,23 @@
   </footer>
 
   <!-- Password Modal -->
-  <div id="pwdModal" class="modal-overlay" role="dialog" aria-modal="true">
+  <link rel="stylesheet" href="login.css?v=1" />
+  <div id="pwdModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="">
+    <div class="pw-dawn"></div>
+    <button type="button" id="btnCancel" class="btn-modal-cancel" data-ko="← 홈으로" data-en="← Home">← 홈으로</button>
     <div class="modal-card">
-      <h3 id="modalHeading">접속 확인</h3>
-      <p id="modalSub" data-ko="인가된 사용자 확인을 위해 비밀번호를 입력해 주세요." data-en="Please enter the verification password to proceed.">
-        인가된 사용자 확인을 위해 비밀번호를 입력해 주세요.
-      </p>
-      <input type="password" id="pwdField" placeholder="비밀번호 입력" autocomplete="off" />
-      <div id="pwdErr" class="modal-err"></div>
-      <div class="modal-btns">
-        <button type="button" id="btnCancel" class="btn-modal-cancel" data-ko="취소" data-en="Cancel">취소</button>
-        <button type="button" id="btnConfirm" class="btn-modal-submit" data-ko="확인" data-en="Confirm">확인</button>
+      <div class="pw-art" aria-hidden="true"></div>
+      <div class="pw-word" aria-hidden="true"></div>
+      <div class="pw-line"></div>
+      <div class="pw-name" aria-hidden="true"></div>
+      <div class="pw-box">
+        <input type="password" id="pwdField" placeholder="비밀번호" aria-label="비밀번호" autocomplete="off" />
+        <div id="pwdErr" class="modal-err" role="status"></div>
+        <button type="button" id="btnConfirm" class="btn-modal-submit" data-ko="접속하기" data-en="Sign in">접속하기</button>
+      </div>
+      <div class="pw-foot">
+        <div data-ko="본 시스템은 유한회사 스카이릿의 자산이며, 인가된 사용자만 이용할 수 있습니다.&lt;br /&gt;무단 접근·복제·배포를 금하며, 접속 기록은 보안을 위해 저장됩니다." data-en="This system belongs to SKYLIT Ltd and is for authorized users only.&lt;br /&gt;Unauthorized use is prohibited. Access is logged for security.">본 시스템은 유한회사 스카이릿의 자산이며, 인가된 사용자만 이용할 수 있습니다.<br />무단 접근·복제·배포를 금하며, 접속 기록은 보안을 위해 저장됩니다.</div>
+        <span>&copy; 2026 SKYLIT Ltd. All rights reserved.</span>
       </div>
     </div>
   </div>
@@ -992,7 +943,6 @@
       const btnKo = document.getElementById('btnKo');
       const btnEn = document.getElementById('btnEn');
       const modal = document.getElementById('pwdModal');
-      const modalHeading = document.getElementById('modalHeading');
       const pwdField = document.getElementById('pwdField');
       const pwdErr = document.getElementById('pwdErr');
       const btnCancel = document.getElementById('btnCancel');
@@ -1008,7 +958,8 @@
           el.innerHTML = el.getAttribute(`data-${lang}`);
         });
 
-        pwdField.placeholder = lang === 'ko' ? '비밀번호 입력' : 'Enter password';
+        pwdField.placeholder = lang === 'ko' ? '비밀번호' : 'Password';
+        pwdField.setAttribute('aria-label', pwdField.placeholder);
       }
 
       btnKo.addEventListener('click', () => setLanguage('ko'));
@@ -1017,18 +968,31 @@
       document.querySelectorAll('.open-link-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           selectedKey = btn.getAttribute('data-key');
-          modalHeading.textContent = btn.getAttribute('data-title');
+          modal.dataset.app = selectedKey;
+          modal.setAttribute('aria-label', btn.getAttribute('data-title'));
           pwdField.value = '';
           pwdErr.textContent = '';
           modal.classList.add('open');
+          modal.scrollTop = 0;
+          document.documentElement.classList.add('pw-open');
+          history.pushState({ pw: 1 }, '');      // 휴대폰의 뒤로 가기로도 닫히게
           setTimeout(() => pwdField.focus(), 50);
         });
       });
 
-      function closeModal() {
+      function hideModal() {
         modal.classList.remove('open');
+        document.documentElement.classList.remove('pw-open');
         selectedKey = '';
+        pwdField.value = '';
       }
+
+      function closeModal() {
+        hideModal();
+        if (history.state && history.state.pw) history.back();
+      }
+
+      window.addEventListener('popstate', hideModal);
 
       function msg(ko, en) {
         return currentLang === 'ko' ? ko : en;
@@ -1038,6 +1002,7 @@
         const pwd = pwdField.value.trim();
         if (!pwd || !selectedKey) return;
         btnConfirm.disabled = true;
+        pwdErr.classList.add('wait');
         pwdErr.textContent = msg('확인 중…', 'Checking…');
 
         // 팝업 차단을 피하려고 새 탭을 먼저 열어 두고, 확인되면 주소를 넣습니다.
@@ -1053,17 +1018,19 @@
           if (typeof data.url === 'string') data.url = data.url.trim().replace(/^@+/, '');
 
           if (res.ok && data.ok && typeof data.url === 'string' && data.url.startsWith('https://')) {
-            closeModal();
             if (win) {
+              closeModal();
               win.opener = null;
               win.location.href = data.url;
             } else {
+              hideModal();
               window.location.href = data.url;
             }
             return;
           }
 
           if (win) win.close();
+          pwdErr.classList.remove('wait');
           pwdErr.textContent = data.error === 'locked_all'
             ? msg('틀린 시도가 너무 많아 전체 로그인이 잠겼습니다. 최대 1시간 뒤에 다시 시도해 주세요.', 'Sign-in is locked after too many attempts. Please try again within an hour.')
             : res.status === 429
@@ -1073,6 +1040,7 @@
           pwdField.focus();
         } catch (e) {
           if (win) win.close();
+          pwdErr.classList.remove('wait');
           pwdErr.textContent = msg('인증 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not reach the server. Please try again shortly.');
         } finally {
           btnConfirm.disabled = false;
@@ -1083,12 +1051,11 @@
       btnConfirm.addEventListener('click', handleVerify);
 
       pwdField.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') handleVerify();
-        if (e.key === 'Escape') closeModal();
+        if (e.key === 'Enter' && !btnConfirm.disabled) handleVerify();
       });
 
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
       });
     })();
   </script>
