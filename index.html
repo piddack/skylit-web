@@ -1064,7 +1064,9 @@
           }
 
           if (win) win.close();
-          pwdErr.textContent = res.status === 429
+          pwdErr.textContent = data.error === 'locked_all'
+            ? msg('틀린 시도가 너무 많아 전체 로그인이 잠겼습니다. 최대 1시간 뒤에 다시 시도해 주세요.', 'Sign-in is locked after too many attempts. Please try again within an hour.')
+            : res.status === 429
             ? msg('틀린 횟수가 많아 10분간 잠겼습니다. 잠시 후 다시 시도해 주세요.', 'Too many attempts. Please try again in 10 minutes.')
             : msg('비밀번호가 올바르지 않습니다. 다시 확인해 주세요.', 'Incorrect password. Please try again.');
           pwdField.value = '';
