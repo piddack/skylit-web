@@ -274,8 +274,11 @@
     .platform-card.aegis h3 { font-size: 1rem; color: #ffffff; margin: 0; }
     .platform-card.aegis h3 span { margin-left: 0.4rem; font-size: 0.7rem; font-weight: 500; color: #fdba74; white-space: nowrap; }
     .platform-card.aegis p { font-size: 0.8rem; line-height: 1.5; color: #cbd5e1; margin: 0; word-break: keep-all; }
-    .platform-card.aegis .open-link-btn { flex: none; align-self: center; font-size: 0.85rem; color: #fdba74; white-space: nowrap; }
-    .platform-card.aegis .open-link-btn:hover { color: #ffedd5; }
+    .platform-card.aegis:hover { border-color: #1b2c55; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03); }
+    .aegis-live { flex: none; display: flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; font-weight: 700; color: #86efac; white-space: nowrap; }
+    .aegis-live i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: aegis-pulse 2s ease-out infinite; }
+    @keyframes aegis-pulse { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); } }
+    @media (prefers-reduced-motion: reduce) { .aegis-live i { animation: none; } }
 
     .card-top-row {
       display: flex;
@@ -748,7 +751,7 @@
       </div>
     </div>
 
-    <!-- Skylit Aegis: 접속 보안 관제 -->
+    <!-- Skylit Aegis: 접속 보안 관제 중임을 알리는 표시. 관리 화면이라 여기에는 링크를 두지 않음(앱 안에서만 엶) -->
     <div class="platform-card aegis" id="aegis">
       <svg class="aegis-shield" viewBox="0 0 48 54" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M24 2 45 9v17c0 13-8.6 21.6-21 26C11.6 47.6 3 39 3 26V9z" stroke-width="4"/>
@@ -756,11 +759,9 @@
       </svg>
       <div class="aegis-text">
         <h3>Skylit Aegis <span data-ko="접속 보안 관제" data-en="Access Security">접속 보안 관제</span></h3>
-        <p data-ko="모든 접속 기록 · 낯선 접속 감지" data-en="Every sign-in logged, new devices flagged">모든 접속 기록 · 낯선 접속 감지</p>
+        <p data-ko="모든 접속을 기록하고 낯선 기기와 반복된 비밀번호 오류를 찾아냅니다" data-en="Every sign-in is logged. New devices and repeated failures are flagged.">모든 접속을 기록하고 낯선 기기와 반복된 비밀번호 오류를 찾아냅니다</p>
       </div>
-      <button type="button" class="open-link-btn" data-key="aegis" data-title="Skylit Aegis">
-        <span data-ko="보기 ↗" data-en="Open ↗">보기 ↗</span>
-      </button>
+      <div class="aegis-live"><i aria-hidden="true"></i><span data-ko="관제 중" data-en="Monitoring">관제 중</span></div>
     </div>
 
     <!-- Platforms Section -->
