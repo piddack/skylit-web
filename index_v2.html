@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>유한회사 스카이릿 | SKYLIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #0f1d3d; --or: #ea580c; --accent: #c2410c; --glow: #ffb27a; --line: #dfe4ee; --sub: #4b566c; --pad: max(24px, calc((100% - 1120px) / 2)); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'IBM Plex Sans KR', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; background: #ffffff; color: var(--navy); line-height: 1.7; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    :is(a, button):focus-visible { outline: 2px solid var(--or); outline-offset: 3px; border-radius: 3px; }
+
+    /* 하늘: 왼쪽은 아침, 오른쪽은 저녁 */
+    .sky { position: relative; min-height: 540px; padding: 0 var(--pad) 290px; overflow: hidden; background: linear-gradient(90deg, #ffd8b4 0%, #fbe9d8 16%, #dfeaf6 40%, #c3d6ee 64%, #93a5d6 86%, #7888ca 100%); }
+    header { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; padding: 18px 0; }
+    .brand { display: block; margin-left: -10px; line-height: 0; }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .nav-menu { display: flex; gap: 24px; font-size: 14px; font-weight: 500; }
+    .nav-menu a { padding: 8px 0; }
+    .nav-menu a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .lang-switch { display: inline-flex; border: 1px solid rgba(15, 29, 61, .45); border-radius: 8px; overflow: hidden; }
+    .lang-switch button { min-height: 32px; padding: 0 11px; border: 0; background: transparent; color: var(--navy); font: 600 12.5px 'IBM Plex Sans KR', 'Noto Sans KR', sans-serif; cursor: pointer; }
+    .lang-switch button.active { background: var(--navy); color: #ffffff; }
+    .hero { position: relative; z-index: 1; padding-top: 34px; }
+    h1 { font: 600 clamp(26px, 3.1vw, 38px)/1.42 'Hahmlet', 'Noto Serif KR', serif; letter-spacing: -.02em; }
+    .hero p { max-width: 500px; margin-top: 14px; font-size: 15px; line-height: 1.8; color: #26345c; }
+    .horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 270px; }
+    .horizon svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    .sun { position: absolute; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: var(--or); box-shadow: 0 0 0 9px rgba(234, 88, 12, .16); }
+    .sun.moon { background: #fff8ea; box-shadow: 0 0 0 9px rgba(255, 248, 234, .35); }
+    .clock { position: absolute; margin-top: 34px; transform: translateX(-50%); white-space: nowrap; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* 땅: 분석 플랫폼과 보안 */
+    .ground { position: relative; margin-top: -2px; padding: 4px var(--pad) 40px; background: var(--navy); color: #ffffff; }
+    .ground h2, .paper h2 { font: 600 21px/1.5 'Hahmlet', 'Noto Serif KR', serif; letter-spacing: -.01em; }
+    .ground .lead { margin-top: 4px; font-size: 14px; color: #c3cce4; }
+    .apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 26px; }
+    .app { display: flex; flex-direction: column; align-items: flex-start; }
+    .app .when { font-size: 13px; color: var(--glow); }
+    .app h3 { font-size: 16.5px; font-weight: 600; line-height: 1.5; }
+    .app p { flex: 1; margin-top: 6px; font-size: 13px; line-height: 1.75; color: #c3cce4; }
+    .open-link-btn { min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; color: #ffffff; font: 600 13.5px 'IBM Plex Sans KR', 'Noto Sans KR', sans-serif; text-decoration: underline; text-decoration-color: var(--or); text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
+    .open-link-btn:hover { color: var(--glow); }
+    .guard { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .18); font-size: 13px; line-height: 1.7; color: #c3cce4; scroll-margin-top: 24px; }
+    .guard svg { width: 24px; color: var(--glow); }
+    .guard b { margin-right: 8px; font-size: 14.5px; font-weight: 600; color: #ffffff; }
+    .guard .live { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #86efac; white-space: nowrap; }
+    .guard .live i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s ease-out infinite; }
+    .guard .infra { grid-column: 2 / -1; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); } }
+
+    /* 회사 소개 */
+    .paper { padding: 60px var(--pad) 64px; }
+    .paper section + section { margin-top: 56px; }
+    .paper .lead { margin-top: 4px; font-size: 14px; color: var(--sub); }
+    .rows { margin-top: 20px; border-top: 2px solid var(--navy); }
+    .rows > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px 32px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+    .rows h3, .rows dt { font-size: 15.5px; font-weight: 600; line-height: 1.6; }
+    .rows p { color: var(--sub); line-height: 1.8; }
+    .rows dt { font-size: 14.5px; font-weight: 500; color: var(--sub); }
+    .rows dd { font-weight: 500; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 20px var(--pad); border-top: 1px solid var(--line); font-size: 12.5px; color: var(--sub); }
+
+    @media (max-width: 900px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) {
+      :root { --pad: 20px; }
+      .sky { min-height: 0; padding-bottom: 262px; }
+      header { padding: 14px 0 6px; }
+      .nav-right { display: contents; }
+      .nav-menu { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 13.5px; }
+      .nav-menu a { padding: 10px 0; }
+      .hero { padding-top: 20px; }
+      .horizon { height: 230px; }
+      .apps { grid-template-columns: 1fr; gap: 0; margin-top: 14px; }
+      .app { padding: 16px 0 8px; border-top: 1px solid rgba(255, 255, 255, .16); }
+      .guard { margin-top: 12px; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+      .guard .live { grid-column: 2; }
+      .guard .infra { grid-column: 2; }
+      .paper { padding-top: 44px; padding-bottom: 48px; }
+      .rows > div { grid-template-columns: 1fr; padding: 14px 0; }
+      .rows.facts > div { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .guard .live i { animation: none; } }
+
+    /* 접속 화면: 밤하늘 전체 화면, 아래에서 지평선 빛이 떠오름. 로고와 글꼴은 login.css */
+    .pw-open { overflow: hidden; }
+    .modal-overlay { position: fixed; inset: 0; z-index: 999; display: none; overflow: hidden auto; padding: 0 24px; color: #f8fafc; font-family: 'Skylit Batang', 'Noto Sans KR', serif;
+      background: radial-gradient(120% 60% at 50% 108%, rgba(234,88,12,.38) 0%, rgba(124,45,18,.2) 26%, rgba(15,23,60,0) 60%), radial-gradient(90% 50% at 82% -6%, rgba(67,82,190,.34), rgba(15,23,60,0) 70%), linear-gradient(180deg, #060a1c 0%, #0b1233 52%, #131a4a 100%); }
+    .modal-overlay.open { display: block; animation: pwFade .45s ease-out both; }
+    .modal-overlay::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .75; animation: pwStar 7s ease-in-out infinite alternate;
+      background-image: radial-gradient(1px 1px at 12% 14%, #fff, transparent), radial-gradient(1px 1px at 28% 32%, rgba(255,255,255,.7), transparent), radial-gradient(1.4px 1.4px at 44% 9%, #ffe3c2, transparent), radial-gradient(1px 1px at 61% 21%, rgba(255,255,255,.8), transparent), radial-gradient(1px 1px at 78% 37%, rgba(255,255,255,.6), transparent), radial-gradient(1.4px 1.4px at 90% 12%, #fff, transparent), radial-gradient(1px 1px at 7% 46%, rgba(255,255,255,.5), transparent), radial-gradient(1px 1px at 94% 55%, rgba(255,255,255,.45), transparent); }
+    .pw-dawn { position: fixed; left: 50%; bottom: 0; width: max(190vw, 1500px); aspect-ratio: 1; border-radius: 50%; pointer-events: none; transform: translate(-50%, calc(100% - 13vh)); animation: pwDawn 1.7s cubic-bezier(.2,.7,.2,1) both;
+      background: linear-gradient(180deg, #0a1030 0%, #050816 12%); border-top: 1.5px solid rgba(255,214,170,.95); box-shadow: 0 -2px 14px rgba(255,170,90,.75), 0 -14px 60px rgba(234,88,12,.55), 0 -50px 140px rgba(234,88,12,.25), inset 0 22px 50px -14px rgba(251,146,60,.28); }
+    .modal-card { position: relative; max-width: 344px; margin: 0 auto; padding: 13vh 0 24px; text-align: center; animation: pwUp 1s .15s cubic-bezier(.2,.7,.2,1) both; }
+    .pw-art { width: 96px; height: 54px; margin: 0 auto 10px; opacity: .75; background: linear-gradient(200deg, #fff4dc, #f3cf97 45%, #d98a45); -webkit-mask: var(--art) center/100% 100% no-repeat; mask: var(--art) center/100% 100% no-repeat; }
+    .pw-word, .pw-name { margin: 0 auto; }
+    .pw-name { animation: pwFoil 7s ease-in-out infinite alternate; }
+    .pw-line { width: 140px; height: 1px; margin: 8px auto 6px; background: linear-gradient(90deg, transparent, #f3cf97 50%, transparent); }
+    .pw-box { margin-top: 38px; padding: 18px; border: 1px solid rgba(255,255,255,.13); border-radius: 18px; background: rgba(255,255,255,.055); box-shadow: 0 24px 60px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.1); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .pw-box input { display: block; width: 100%; height: 46px; padding: 0 14px; border: 1px solid rgba(255,255,255,.14); border-radius: 11px; outline: none; background: rgba(4,8,28,.55); color: #f8fafc; font: 400 1rem 'Skylit Batang', 'Noto Sans KR', serif; caret-color: #fdba74; }
+    .pw-box input[hidden] { display: none; }
+    .pw-box input + input { margin-top: 10px; }
+    .pw-box input[hidden] + input { margin-top: 0; }
+    .pw-box input::placeholder { color: #94a3c4; opacity: 1; font-size: .92rem; letter-spacing: .04em; }
+    .pw-box input:focus { border-color: rgba(253,186,116,.85); box-shadow: 0 0 0 3px rgba(251,146,60,.18); }
+    .modal-err { font-size: .8rem; line-height: 1.55; color: #fecaca; word-break: keep-all; }
+    .modal-err:not(:empty) { margin-top: 12px; }
+    .modal-err.wait { color: #fed7aa; }
+    .btn-modal-submit { width: 100%; height: 46px; margin-top: 14px; border: 0; border-radius: 11px; cursor: pointer; color: #fff; font: 400 .98rem 'Skylit Batang', 'Noto Sans KR', serif; letter-spacing: .06em; background: linear-gradient(100deg, #c2410c 0%, #ea580c 48%, #f08a3c 100%); box-shadow: 0 8px 24px rgba(234,88,12,.35), inset 0 1px 0 rgba(255,255,255,.28); }
+    .btn-modal-submit:hover { filter: brightness(1.08); }
+    .btn-modal-submit:disabled { opacity: .65; cursor: wait; }
+    .btn-modal-cancel { position: absolute; z-index: 2; top: 14px; left: 14px; min-height: 40px; padding: 0 10px; border: 0; background: none; cursor: pointer; color: rgba(226,232,240,.75); font: 400 .82rem 'Skylit Batang', 'Noto Sans KR', serif; }
+    .btn-modal-cancel:hover { color: #fff; }
+    .btn-modal-submit:focus-visible, .btn-modal-cancel:focus-visible { outline: 2px solid #fdba74; outline-offset: 2px; }
+    .pw-foot { margin: 22px -14px 0; font-size: .68rem; line-height: 1.8; color: #b7c1de; word-break: keep-all; }
+    .pw-foot span { display: block; margin-top: 4px; color: #a3aecf; }
+    @keyframes pwFade { from { opacity: 0; } }
+    @keyframes pwStar { from { opacity: .45; } to { opacity: .9; } }
+    @keyframes pwDawn { from { opacity: 0; transform: translate(-50%, calc(100% + 6vh)); } }
+    @keyframes pwUp { from { opacity: 0; transform: translateY(46px); } }
+    @keyframes pwFoil { from { background-position: 0 0; } to { background-position: 100% 0; } }
+    @media (max-height: 620px) { .modal-card { padding-top: 64px; } .pw-box { margin-top: 22px; } .pw-art { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .modal-overlay.open, .modal-overlay::before, .pw-dawn, .modal-card, .pw-name { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="sky">
+    <header>
+      <a href="#" class="brand" aria-label="SKYLIT Beyond Horizon">
+        <svg width="146" height="46" viewBox="0 0 210 66" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <text x="105" y="30" text-anchor="middle" fill="#161d59" font-family="'Libre Baskerville', Georgia, serif" font-weight="700" font-size="30" letter-spacing="2">SKYLIT</text>
+          <path d="M18 46Q105 33 192 46Q105 37 18 46Z" fill="#ea580c" />
+          <polygon points="105,29 107.6,35.5 114.6,35.9 109.2,40.3 111,47 105,43.2 99,47 100.8,40.3 95.4,35.9 102.4,35.5" fill="#ea580c" />
+          <text x="105" y="61" text-anchor="middle" fill="#161d59" font-family="'IBM Plex Sans KR', 'Noto Sans KR', sans-serif" font-weight="600" font-size="10.5" letter-spacing="1.6">BEYOND HORIZON</text>
+        </svg>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-menu" aria-label="메뉴">
+          <a href="#platforms" data-ko="분석 플랫폼" data-en="Platforms">분석 플랫폼</a>
+          <a href="#aegis" data-ko="보안" data-en="Security">보안</a>
+          <a href="#business" data-ko="주요 사업" data-en="Business">주요 사업</a>
+          <a href="#overview" data-ko="기업 개요" data-en="Company">기업 개요</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="btnKo" class="active">한국어</button>
+          <button type="button" id="btnEn">EN</button>
+        </div>
+      </div>
+    </header>
+    <div class="hero">
+      <h1 data-ko="시장의 하루를&lt;br /&gt;처음부터 끝까지 봅니다" data-en="We follow the market&lt;br /&gt;from first light to close">시장의 하루를<br />처음부터 끝까지 봅니다</h1>
+      <p data-ko="스카이릿(SKYLIT)은 체계적인 리스크 관리와 정량적 분석을 바탕으로 장기적 가치 창출과 안정적인 현금 흐름을 추구하는 자산운용 및 투자 전문 법인입니다." data-en="SKYLIT is a corporate asset management and investment firm pursuing long-term value creation and steady cash flow through disciplined risk management and quantitative analytics.">스카이릿(SKYLIT)은 체계적인 리스크 관리와 정량적 분석을 바탕으로 장기적 가치 창출과 안정적인 현금 흐름을 추구하는 자산운용 및 투자 전문 법인입니다.</p>
+    </div>
+    <div class="horizon" aria-hidden="true">
+      <svg viewBox="0 0 1280 300" preserveAspectRatio="none">
+        <path d="M0 214Q640 -36 1280 214" fill="none" stroke="#0f1d3d" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="2 7" vector-effect="non-scaling-stroke" />
+        <path d="M0 240Q640 176 1280 240V300H0Z" fill="#0f1d3d" />
+        <path d="M0 240Q640 176 1280 240Q640 183 0 240Z" fill="#ea580c" />
+      </svg>
+      <div class="sun" id="sun"></div>
+      <div class="clock" id="clock"></div>
+    </div>
+  </div>
+
+  <div class="ground">
+    <section id="platforms">
+      <h2 data-ko="분석 플랫폼" data-en="Analytics platforms">분석 플랫폼</h2>
+      <p class="lead" data-ko="시장 데이터 대시보드와 AI 기반 종목·시황 리포트입니다. 모두 비밀번호로 열립니다." data-en="Market dashboards and AI-driven equity and macro reports. All are password protected.">시장 데이터 대시보드와 AI 기반 종목·시황 리포트입니다. 모두 비밀번호로 열립니다.</p>
+      <div class="apps">
+        <article class="app">
+          <span class="when" data-ko="아침 8시, 저녁 7시" data-en="8 AM and 7 PM KST">아침 8시, 저녁 7시</span>
+          <h3>Skylit Daily Dashboard</h3>
+          <p data-ko="아침 8시에는 밤사이 미국 증시·금리·환율·투자심리를, 저녁 7시에는 국내 마감·외국인 수급·아시아 증시·미국 선물을 한 장으로 정리해 하루 두 번 시장 흐름과 대응 포인트를 짚어보는 데일리 대시보드입니다." data-en="Twice a day on one page: at 8:00 AM KST, overnight U.S. markets, rates, FX and sentiment; at 7:00 PM KST, the Korean close, foreign flows, Asian markets and U.S. futures, with key watch points.">아침 8시에는 밤사이 미국 증시·금리·환율·투자심리를, 저녁 7시에는 국내 마감·외국인 수급·아시아 증시·미국 선물을 한 장으로 정리해 하루 두 번 시장 흐름과 대응 포인트를 짚어보는 데일리 대시보드입니다.</p>
+          <button type="button" class="open-link-btn" data-key="dashboard" data-title="Skylit Daily Dashboard"><span data-ko="대시보드 보기 ↗" data-en="View Dashboard ↗">대시보드 보기 ↗</span></button>
+        </article>
+        <article class="app">
+          <span class="when" data-ko="장중 언제든" data-en="Any time">장중 언제든</span>
+          <h3>Skylit Quant Lab</h3>
+          <p data-ko="실시간 시장 지표, 기술적 변동성 분석 및 주요 종목 스크리닝을 지원하는 스카이릿 자체 인텔리전스 시스템입니다." data-en="Skylit's proprietary intelligence system supporting real-time market indicators, technical volatility analysis, and key stock screening.">실시간 시장 지표, 기술적 변동성 분석 및 주요 종목 스크리닝을 지원하는 스카이릿 자체 인텔리전스 시스템입니다.</p>
+          <button type="button" class="open-link-btn" data-key="intelligence" data-title="Skylit Quant Lab"><span data-ko="플랫폼 접속하기 ↗" data-en="Access Platform ↗">플랫폼 접속하기 ↗</span></button>
+        </article>
+        <article class="app">
+          <span class="when" data-ko="종목을 깊이 볼 때" data-en="For a closer look at a stock">종목을 깊이 볼 때</span>
+          <h3>Skylit Signal</h3>
+          <p data-ko="글로벌 매크로 동향, 기업 실적 및 주요 시장 이슈를 AI 파이프라인으로 요약·분석하는 리서치 리포트 포털입니다." data-en="A research report portal summarizing and analyzing global macro trends, corporate earnings, and key market issues through an AI pipeline.">글로벌 매크로 동향, 기업 실적 및 주요 시장 이슈를 AI 파이프라인으로 요약·분석하는 리서치 리포트 포털입니다.</p>
+          <button type="button" class="open-link-btn" data-key="report" data-title="Skylit Signal"><span data-ko="리포트 열람하기 ↗" data-en="View Report ↗">리포트 열람하기 ↗</span></button>
+        </article>
+        <article class="app">
+          <span class="when" data-ko="매주 금요일" data-en="Every Friday">매주 금요일</span>
+          <h3>Skylit Tax &amp; Pension Solution</h3>
+          <p data-ko="ISA·연금저축·IRP·일반계좌별로 돈이 몰리는 ETF와 월배당 분배율·총수익 순위, 특별분배 동향을 매주 금요일 정리해 계좌별로 어디에 무엇을 담을지 제안합니다." data-en="Weekly every Friday: ETFs drawing money in ISA, pension, IRP and taxable accounts, monthly-dividend yield and total-return rankings, and special distributions, with picks for each account.">ISA·연금저축·IRP·일반계좌별로 돈이 몰리는 ETF와 월배당 분배율·총수익 순위, 특별분배 동향을 매주 금요일 정리해 계좌별로 어디에 무엇을 담을지 제안합니다.</p>
+          <button type="button" class="open-link-btn" data-key="pension" data-title="Skylit Tax &amp; Pension Solution"><span data-ko="솔루션 보기 ↗" data-en="View Solution ↗">솔루션 보기 ↗</span></button>
+        </article>
+      </div>
+    </section>
+    <div class="guard" id="aegis">
+      <svg viewBox="0 0 48 54" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 2 45 9v17c0 13-8.6 21.6-21 26C11.6 47.6 3 39 3 26V9z" stroke-width="4" /><path d="M15 27l7 7 12-14" stroke-width="5" /></svg>
+      <div><b>Skylit Aegis</b><span data-ko="모든 접속을 기록하고 낯선 기기와 반복된 비밀번호 오류를 찾아냅니다." data-en="Every sign-in is logged. New devices and repeated failures are flagged.">모든 접속을 기록하고 낯선 기기와 반복된 비밀번호 오류를 찾아냅니다.</span></div>
+      <div class="live"><i aria-hidden="true"></i><span data-ko="관제 중" data-en="Monitoring">관제 중</span></div>
+      <div class="infra" data-ko="본 사이트는 Oracle ADB와 Cloudflare 웹 서비스를 통해 안전하게 운영됩니다. HTTPS 암호화, SHA-256, 서버 측 인증을 씁니다." data-en="This site is securely operated on Oracle ADB and Cloudflare web services, with HTTPS encryption, SHA-256 and server-side authentication.">본 사이트는 Oracle ADB와 Cloudflare 웹 서비스를 통해 안전하게 운영됩니다. HTTPS 암호화, SHA-256, 서버 측 인증을 씁니다.</div>
+    </div>
+  </div>
+
+  <main class="paper">
+    <section id="business">
+      <h2 data-ko="주요 사업 영역" data-en="Core business areas">주요 사업 영역</h2>
+      <p class="lead" data-ko="스카이릿이 집중하는 핵심은 지속 가능한 운용 및 분석 역량입니다." data-en="At the core of SKYLIT is sustainable investment management and analytical capability.">스카이릿이 집중하는 핵심은 지속 가능한 운용 및 분석 역량입니다.</p>
+      <div class="rows">
+        <div><h3 data-ko="법인 자산 운용 컨설팅" data-en="Corporate Asset Management Consulting">법인 자산 운용 컨설팅</h3><p data-ko="중장기 자본 성장과 안정적인 현금흐름 창출을 목표로 법인의 재무 환경에 최적화된 자산배분 전략과 포트폴리오를 자문합니다." data-en="Advises on tailored asset allocation strategies and portfolios aligned with each corporation's financial objectives to achieve sustainable capital growth and stable cash flow.">중장기 자본 성장과 안정적인 현금흐름 창출을 목표로 법인의 재무 환경에 최적화된 자산배분 전략과 포트폴리오를 자문합니다.</p></div>
+        <div><h3 data-ko="데이터 기반 시장 분석" data-en="Data-Driven Market Analytics">데이터 기반 시장 분석</h3><p data-ko="시장 데이터 분석과 자동화된 모니터링 시스템을 통해 객관적이고 일관된 의사결정 체계를 고도화합니다." data-en="Enhances objective and consistent investment decision-making through market data analytics and automated monitoring systems.">시장 데이터 분석과 자동화된 모니터링 시스템을 통해 객관적이고 일관된 의사결정 체계를 고도화합니다.</p></div>
+        <div><h3 data-ko="전략적 투자 및 자문" data-en="Strategic Investment &amp; Advisory">전략적 투자 및 자문</h3><p data-ko="엔터프라이즈 IT·클라우드 산업에 대한 깊은 이해를 바탕으로 유망 기술 기업 및 자산 배분 인사이트를 제공합니다." data-en="Provides insights into promising technology companies and asset allocation based on deep enterprise IT and cloud industry expertise.">엔터프라이즈 IT·클라우드 산업에 대한 깊은 이해를 바탕으로 유망 기술 기업 및 자산 배분 인사이트를 제공합니다.</p></div>
+      </div>
+    </section>
+    <section id="overview">
+      <h2 data-ko="기업 개요" data-en="Corporate overview">기업 개요</h2>
+      <dl class="rows facts">
+        <div><dt data-ko="법인명" data-en="Company Name">법인명</dt><dd data-ko="유한회사 스카이릿 (SKYLIT Ltd)" data-en="SKYLIT Ltd (유한회사 스카이릿)">유한회사 스카이릿 (SKYLIT Ltd)</dd></div>
+        <div><dt data-ko="대표이사" data-en="CEO">대표이사</dt><dd data-ko="곽동우 (Eric Kwak)" data-en="Eric Kwak (곽동우)">곽동우 (Eric Kwak)</dd></div>
+        <div><dt data-ko="설립연도" data-en="Established">설립연도</dt><dd data-ko="2026년" data-en="2026">2026년</dd></div>
+        <div><dt data-ko="소재지" data-en="Location">소재지</dt><dd data-ko="서울특별시 강남구" data-en="Gangnam-gu, Seoul, Korea">서울특별시 강남구</dd></div>
+        <div><dt data-ko="주요 사업 영역" data-en="Core Business">주요 사업 영역</dt><dd data-ko="법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석" data-en="Corporate Asset Management, Domestic &amp; Global Securities Investment, Data-Driven Market Analytics">법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+      <span data-ko="유한회사 스카이릿 (SKYLIT Ltd) · 대표이사 곽동우" data-en="SKYLIT Ltd · CEO Eric Kwak">유한회사 스카이릿 (SKYLIT Ltd) · 대표이사 곽동우</span>
+      <span>&copy; 2026 SKYLIT Ltd. All rights reserved.</span>
+  </footer>
+
+  <!-- Password Modal -->
+  <link rel="stylesheet" href="login.css?v=2" />
+  <div id="pwdModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="">
+    <div class="pw-dawn"></div>
+    <button type="button" id="btnCancel" class="btn-modal-cancel" data-ko="← 홈으로" data-en="← Home">← 홈으로</button>
+    <div class="modal-card">
+      <div class="pw-art" aria-hidden="true"></div>
+      <div class="pw-word" aria-hidden="true"></div>
+      <div class="pw-line"></div>
+      <div class="pw-name" aria-hidden="true"></div>
+      <form class="pw-box" id="pwdForm">
+        <input type="text" id="idField" placeholder="아이디" aria-label="아이디" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" hidden />
+        <input type="password" id="pwdField" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password" />
+        <div id="pwdErr" class="modal-err" role="status"></div>
+        <button type="submit" id="btnConfirm" class="btn-modal-submit" data-ko="접속하기" data-en="Sign in">접속하기</button>
+      </form>
+      <div class="pw-foot">
+        <div data-ko="본 시스템은 유한회사 스카이릿의 자산이며, 인가된 사용자만 이용할 수 있습니다.&lt;br /&gt;무단 접근·복제·배포를 금하며, 접속 기록은 보안을 위해 저장됩니다." data-en="This system belongs to SKYLIT Ltd and is for authorized users only.&lt;br /&gt;Unauthorized use is prohibited. Access is logged for security.">본 시스템은 유한회사 스카이릿의 자산이며, 인가된 사용자만 이용할 수 있습니다.<br />무단 접근·복제·배포를 금하며, 접속 기록은 보안을 위해 저장됩니다.</div>
+        <span>&copy; 2026 SKYLIT Ltd. All rights reserved.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 비밀번호와 링크는 OCI ADB(ORDS)에서 확인합니다. 이 페이지에는 저장하지 않습니다.
+      const ADB_HOST = 'https://DDH19KIEER9FFAW-SKYLIT.adb.ap-seoul-1.oraclecloudapps.com';
+      const AUTH_URL = ADB_HOST + '/ords/skylit/auth/verify';
+
+      const MODE_URL = ADB_HOST + '/ords/skylit/auth/mode';      // 사람별 계정이 켜져 있으면 200
+      const lastId = { get() { try { return localStorage.getItem('skylit_id') || ''; } catch (e) { return ''; } }, set(v) { try { localStorage.setItem('skylit_id', v); } catch (e) {} } };
+
+      let currentLang = 'ko';
+      let selectedKey = '';
+
+      const btnKo = document.getElementById('btnKo');
+      const btnEn = document.getElementById('btnEn');
+      const modal = document.getElementById('pwdModal');
+      const pwdForm = document.getElementById('pwdForm');
+      const idField = document.getElementById('idField');
+      const pwdField = document.getElementById('pwdField');
+      const pwdErr = document.getElementById('pwdErr');
+      const btnCancel = document.getElementById('btnCancel');
+      const btnConfirm = document.getElementById('btnConfirm');
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        btnKo.classList.toggle('active', lang === 'ko');
+        btnEn.classList.toggle('active', lang === 'en');
+
+        document.querySelectorAll('[data-ko][data-en]').forEach((el) => {
+          el.innerHTML = el.getAttribute(`data-${lang}`);
+        });
+
+        pwdField.placeholder = lang === 'ko' ? '비밀번호' : 'Password';
+        pwdField.setAttribute('aria-label', pwdField.placeholder);
+        idField.placeholder = lang === 'ko' ? '아이디' : 'ID';
+        idField.setAttribute('aria-label', idField.placeholder);
+      }
+
+      // 해의 자리: 서울 시각 7시에 왼쪽 지평선에서 떠서 20시에 오른쪽으로 집니다. 밤에는 달로 바뀝니다.
+      const sun = document.getElementById('sun');
+      const clock = document.getElementById('clock');
+      function drawSun() {
+        const [hh, mm] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':').map(Number);
+        const h = hh + mm / 60;
+        const night = h < 7 || h >= 20;
+        const t = 0.1 + (night ? ((h + 4) % 24) / 11 : (h - 7) / 13) * 0.8;
+        const y = ((1 - t) * (1 - t) * 214 - 72 * t * (1 - t) + t * t * 214) / 3;
+        [sun, clock].forEach((el) => { el.style.left = `${t * 100}%`; el.style.top = `${y}%`; });
+        sun.classList.toggle('moon', night);
+        const time = `${hh}:${String(mm).padStart(2, '0')}`;
+        clock.textContent = currentLang === 'ko' ? `서울 ${time}` : `Seoul ${time}`;
+      }
+      setInterval(drawSun, 30000);
+
+      function chooseLanguage(lang) {
+        setLanguage(lang);
+        drawSun();
+        history.replaceState(history.state, '', lang === 'en' ? '?lang=en' : location.pathname);      // 영문 주소를 그대로 보낼 수 있게
+      }
+      btnKo.addEventListener('click', () => chooseLanguage('ko'));
+      btnEn.addEventListener('click', () => chooseLanguage('en'));
+      if (new URLSearchParams(location.search).get('lang') === 'en') setLanguage('en');
+      drawSun();
+
+      let idsReady = null;
+      function checkMode() {
+        // 계정 기능이 없으면 지금까지처럼 비밀번호 칸만 보입니다.
+        idsReady = idsReady || fetch(MODE_URL).then((r) => r.ok).catch(() => false).then((on) => {
+          idField.hidden = !on;
+          if (!on) idsReady = null;
+          return on;
+        });
+        return idsReady;
+      }
+      const focusFirst = () => (idField.hidden || idField.value ? pwdField : idField).focus();
+
+      document.querySelectorAll('.open-link-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedKey = btn.getAttribute('data-key');
+          modal.dataset.app = selectedKey;
+          modal.setAttribute('aria-label', btn.getAttribute('data-title'));
+          pwdField.value = '';
+          pwdErr.textContent = '';
+          modal.classList.add('open');
+          modal.scrollTop = 0;
+          document.documentElement.classList.add('pw-open');
+          history.pushState({ pw: 1 }, '');      // 휴대폰의 뒤로 가기로도 닫히게
+          idField.value = lastId.get();
+          setTimeout(focusFirst, 50);
+          checkMode().then((on) => { if (on && modal.classList.contains('open') && !pwdField.value) focusFirst(); });
+        });
+      });
+
+      function hideModal() {
+        modal.classList.remove('open');
+        document.documentElement.classList.remove('pw-open');
+        selectedKey = '';
+        pwdField.value = '';
+      }
+
+      function closeModal() {
+        hideModal();
+        if (history.state && history.state.pw) history.back();
+      }
+
+      window.addEventListener('popstate', hideModal);
+
+      function msg(ko, en) {
+        return currentLang === 'ko' ? ko : en;
+      }
+
+      async function handleVerify() {
+        const pwd = pwdField.value.trim();
+        const uid = idField.hidden ? '' : idField.value.trim().toLowerCase();
+        if (!pwd || !selectedKey) return;
+        btnConfirm.disabled = true;
+        pwdErr.classList.add('wait');
+        pwdErr.textContent = msg('확인 중…', 'Checking…');
+
+        // 팝업 차단을 피하려고 새 탭을 먼저 열어 두고, 확인되면 주소를 넣습니다.
+        const win = window.open('about:blank', '_blank');
+
+        try {
+          const res = await fetch(AUTH_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ card: selectedKey, pwd: pwd, user_id: uid })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (typeof data.url === 'string') data.url = data.url.trim().replace(/^@+/, '');
+
+          if (res.ok && data.ok && typeof data.url === 'string' && data.url.startsWith('https://')) {
+            if (uid) lastId.set(uid);
+            if (win) {
+              closeModal();
+              win.opener = null;
+              win.location.href = data.url;
+            } else {
+              hideModal();
+              window.location.href = data.url;
+            }
+            return;
+          }
+
+          if (win) win.close();
+          pwdErr.classList.remove('wait');
+          pwdErr.textContent = data.error === 'locked_all'
+            ? msg('틀린 시도가 너무 많아 전체 로그인이 잠겼습니다. 최대 1시간 뒤에 다시 시도해 주세요.', 'Sign-in is locked after too many attempts. Please try again within an hour.')
+            : data.error === 'locked_user'
+            ? msg('이 아이디로 틀린 횟수가 많아 30분간 잠겼습니다.', 'This ID is locked for 30 minutes after too many attempts.')
+            : data.error === 'no_access'
+            ? msg('이 앱을 열 권한이 없습니다. 관리자에게 요청해 주세요.', 'You do not have access to this app. Please ask the administrator.')
+            : data.error === 'expired'
+            ? msg('초기 비밀번호 기간(3일)이 지났습니다. 관리자에게 초기화를 요청해 주세요.', 'Your initial password has expired. Please ask the administrator to reset it.')
+            : data.error === 'need_id'
+            ? msg('아이디도 입력해 주세요.', 'Please enter your ID.')
+            : res.status === 429
+            ? msg('틀린 횟수가 많아 10분간 잠겼습니다. 잠시 후 다시 시도해 주세요.', 'Too many attempts. Please try again in 10 minutes.')
+            : uid
+            ? msg('아이디나 비밀번호가 올바르지 않습니다. 다시 확인해 주세요.', 'Incorrect ID or password. Please try again.')
+            : msg('비밀번호가 올바르지 않습니다. 다시 확인해 주세요.', 'Incorrect password. Please try again.');
+          pwdField.value = '';
+          pwdField.focus();
+        } catch (e) {
+          if (win) win.close();
+          pwdErr.classList.remove('wait');
+          pwdErr.textContent = msg('인증 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not reach the server. Please try again shortly.');
+        } finally {
+          btnConfirm.disabled = false;
+        }
+      }
+
+      btnCancel.addEventListener('click', closeModal);
+      pwdForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!btnConfirm.disabled) handleVerify();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
