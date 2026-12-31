@@ -54,6 +54,8 @@
     .guard .live { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #86efac; white-space: nowrap; }
     .guard .live i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s ease-out infinite; }
     .guard .infra { grid-column: 2 / -1; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; list-style: none; }
+    .pills li { padding: 3px 12px; border: 1px solid rgba(255, 178, 122, .6); border-radius: 999px; font-size: 12px; font-weight: 500; color: #ffffff; }
     @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); } }
 
     /* 회사 소개 */
@@ -174,13 +176,13 @@
   <div class="ground">
     <section id="platforms">
       <h2 data-ko="분석 플랫폼" data-en="Analytics platforms">분석 플랫폼</h2>
-      <p class="lead" data-ko="시장 데이터 대시보드와 AI 기반 종목·시황 리포트입니다. 모두 비밀번호로 열립니다." data-en="Market dashboards and AI-driven equity and macro reports. All are password protected.">시장 데이터 대시보드와 AI 기반 종목·시황 리포트입니다. 모두 비밀번호로 열립니다.</p>
+      <p class="lead" data-ko="시장 데이터 대시보드와&lt;br /&gt;AI 기반 종목·시황 리포트입니다." data-en="Market data dashboards and&lt;br /&gt;AI-driven equity and macro reports.">시장 데이터 대시보드와<br />AI 기반 종목·시황 리포트입니다.</p>
       <div class="apps">
         <article class="app">
           <span class="when" data-ko="아침 8시, 저녁 7시" data-en="8 AM and 7 PM KST">아침 8시, 저녁 7시</span>
-          <h3 data-ko="Skylit 데일리" data-en="Skylit Daily Dashboard">Skylit 데일리</h3>
+          <h3 data-ko="Skylit 데일리" data-en="Skylit Daily">Skylit 데일리</h3>
           <p data-ko="아침 8시에는 밤사이 미국 증시·금리·환율·투자심리를, 저녁 7시에는 국내 마감·외국인 수급·아시아 증시·미국 선물을 한 장으로 정리해 하루 두 번 시장 흐름과 대응 포인트를 짚어보는 데일리 대시보드입니다." data-en="Twice a day on one page: at 8:00 AM KST, overnight U.S. markets, rates, FX and sentiment; at 7:00 PM KST, the Korean close, foreign flows, Asian markets and U.S. futures, with key watch points.">아침 8시에는 밤사이 미국 증시·금리·환율·투자심리를, 저녁 7시에는 국내 마감·외국인 수급·아시아 증시·미국 선물을 한 장으로 정리해 하루 두 번 시장 흐름과 대응 포인트를 짚어보는 데일리 대시보드입니다.</p>
-          <button type="button" class="open-link-btn" data-key="dashboard" data-title="Skylit Daily Dashboard"><span data-ko="대시보드 보기 ↗" data-en="View Dashboard ↗">대시보드 보기 ↗</span></button>
+          <button type="button" class="open-link-btn" data-key="dashboard" data-title="Skylit Daily"><span data-ko="대시보드 보기 ↗" data-en="View Dashboard ↗">대시보드 보기 ↗</span></button>
         </article>
         <article class="app">
           <span class="when" data-ko="장중 언제든" data-en="Any time">장중 언제든</span>
@@ -204,16 +206,23 @@
     </section>
     <div class="guard" id="aegis">
       <svg viewBox="0 0 48 54" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 2 45 9v17c0 13-8.6 21.6-21 26C11.6 47.6 3 39 3 26V9z" stroke-width="4" /><path d="M15 27l7 7 12-14" stroke-width="5" /></svg>
-      <div><b>Skylit Aegis</b><span data-ko="모든 접속을 기록하고 낯선 기기와 반복된 비밀번호 오류를 찾아냅니다." data-en="Every sign-in is logged. New devices and repeated failures are flagged.">모든 접속을 기록하고 낯선 기기와 반복된 비밀번호 오류를 찾아냅니다.</span></div>
+      <div><b>Skylit Aegis</b><span data-ko="단 한 번의 접속도 놓치지 않습니다. 낯선 기기는 가려내고, 반복된 침입 시도는 자동으로 차단합니다." data-en="No sign-in goes unseen. Unknown devices are flagged and repeated break-in attempts are blocked automatically.">단 한 번의 접속도 놓치지 않습니다. 낯선 기기는 가려내고, 반복된 침입 시도는 자동으로 차단합니다.</span></div>
       <div class="live"><i aria-hidden="true"></i><span data-ko="관제 중" data-en="Monitoring">관제 중</span></div>
-      <div class="infra" data-ko="본 사이트는 Oracle ADB와 Cloudflare 웹 서비스를 통해 안전하게 운영됩니다. HTTPS 암호화, SHA-256, 서버 측 인증을 씁니다." data-en="This site is securely operated on Oracle ADB and Cloudflare web services, with HTTPS encryption, SHA-256 and server-side authentication.">본 사이트는 Oracle ADB와 Cloudflare 웹 서비스를 통해 안전하게 운영됩니다. HTTPS 암호화, SHA-256, 서버 측 인증을 씁니다.</div>
+      <div class="infra">
+        <p data-ko="본 사이트는 Oracle ADB와 Cloudflare 웹 서비스를 통해 안전하게 운영됩니다." data-en="This site is securely operated on Oracle ADB and Cloudflare web services.">본 사이트는 Oracle ADB와 Cloudflare 웹 서비스를 통해 안전하게 운영됩니다.</p>
+        <ul class="pills">
+          <li data-ko="HTTPS 암호화" data-en="HTTPS encryption">HTTPS 암호화</li>
+          <li>SHA-256</li>
+          <li data-ko="서버 측 인증" data-en="Server-side auth">서버 측 인증</li>
+        </ul>
+      </div>
     </div>
   </div>
 
   <main class="paper">
     <section id="business">
       <h2 data-ko="주요 사업 영역" data-en="Core business areas">주요 사업 영역</h2>
-      <p class="lead" data-ko="스카이릿이 집중하는 핵심은 지속 가능한 운용 및 분석 역량입니다." data-en="At the core of SKYLIT is sustainable investment management and analytical capability.">스카이릿이 집중하는 핵심은 지속 가능한 운용 및 분석 역량입니다.</p>
+      <p class="lead" data-ko="스카이릿이 집중하는 핵심은&lt;br /&gt;지속 가능한 운용 및 분석 역량입니다." data-en="At the core of SKYLIT is sustainable&lt;br /&gt;investment management and analytical capability.">스카이릿이 집중하는 핵심은<br />지속 가능한 운용 및 분석 역량입니다.</p>
       <div class="rows">
         <div><h3 data-ko="법인 자산 운용 컨설팅" data-en="Corporate Asset Management Consulting">법인 자산 운용 컨설팅</h3><p data-ko="중장기 자본 성장과 안정적인 현금흐름 창출을 목표로 법인의 재무 환경에 최적화된 자산배분 전략과 포트폴리오를 자문합니다." data-en="Advises on tailored asset allocation strategies and portfolios aligned with each corporation's financial objectives to achieve sustainable capital growth and stable cash flow.">중장기 자본 성장과 안정적인 현금흐름 창출을 목표로 법인의 재무 환경에 최적화된 자산배분 전략과 포트폴리오를 자문합니다.</p></div>
         <div><h3 data-ko="데이터 기반 시장 분석" data-en="Data-Driven Market Analytics">데이터 기반 시장 분석</h3><p data-ko="시장 데이터 분석과 자동화된 모니터링 시스템을 통해 객관적이고 일관된 의사결정 체계를 고도화합니다." data-en="Enhances objective and consistent investment decision-making through market data analytics and automated monitoring systems.">시장 데이터 분석과 자동화된 모니터링 시스템을 통해 객관적이고 일관된 의사결정 체계를 고도화합니다.</p></div>
@@ -225,7 +234,7 @@
       <dl class="rows facts">
         <div><dt data-ko="법인명" data-en="Company Name">법인명</dt><dd data-ko="유한회사 스카이릿 (SKYLIT Ltd)" data-en="SKYLIT Ltd (유한회사 스카이릿)">유한회사 스카이릿 (SKYLIT Ltd)</dd></div>
         <div><dt data-ko="대표이사" data-en="CEO">대표이사</dt><dd data-ko="곽동우 (Eric Kwak)" data-en="Eric Kwak (곽동우)">곽동우 (Eric Kwak)</dd></div>
-        <div><dt data-ko="설립연도" data-en="Established">설립연도</dt><dd data-ko="2026년" data-en="2026">2026년</dd></div>
+        <div><dt data-ko="설립일" data-en="Established">설립일</dt><dd data-ko="2026년 6월" data-en="June 2026">2026년 6월</dd></div>
         <div><dt data-ko="소재지" data-en="Location">소재지</dt><dd data-ko="서울특별시 강남구" data-en="Gangnam-gu, Seoul, Korea">서울특별시 강남구</dd></div>
         <div><dt data-ko="주요 사업 영역" data-en="Core Business">주요 사업 영역</dt><dd data-ko="법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석" data-en="Corporate Asset Management, Domestic &amp; Global Securities Investment, Data-Driven Market Analytics">법인 자산운용, 국내외 유가증권 투자, 데이터 기반 시장 분석</dd></div>
       </dl>
@@ -234,7 +243,7 @@
 
   <footer>
       <span data-ko="유한회사 스카이릿 (SKYLIT Ltd) · 대표이사 곽동우" data-en="SKYLIT Ltd · CEO Eric Kwak">유한회사 스카이릿 (SKYLIT Ltd) · 대표이사 곽동우</span>
-      <span>&copy; 2026 SKYLIT Ltd. All rights reserved.</span>
+      <span>&copy; 2027 SKYLIT Ltd. All rights reserved.</span>
   </footer>
 
   <!-- Password Modal -->
@@ -255,7 +264,7 @@
       </form>
       <div class="pw-foot">
         <div data-ko="본 시스템은 유한회사 스카이릿의 자산이며, 인가된 사용자만 이용할 수 있습니다.&lt;br /&gt;무단 접근·복제·배포를 금하며, 접속 기록은 보안을 위해 저장됩니다." data-en="This system belongs to SKYLIT Ltd and is for authorized users only.&lt;br /&gt;Unauthorized use is prohibited. Access is logged for security.">본 시스템은 유한회사 스카이릿의 자산이며, 인가된 사용자만 이용할 수 있습니다.<br />무단 접근·복제·배포를 금하며, 접속 기록은 보안을 위해 저장됩니다.</div>
-        <span>&copy; 2026 SKYLIT Ltd. All rights reserved.</span>
+        <span>&copy; 2027 SKYLIT Ltd. All rights reserved.</span>
       </div>
     </div>
   </div>
