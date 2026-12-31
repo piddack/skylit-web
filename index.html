@@ -32,8 +32,20 @@
     .horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 270px; }
     .horizon svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
     .sun { position: absolute; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: var(--or); box-shadow: 0 0 0 9px rgba(234, 88, 12, .16); }
-    .sun.moon { background: #fff8ea; box-shadow: 0 0 0 9px rgba(255, 248, 234, .35); }
-    .clock { position: absolute; margin-top: 34px; transform: translateX(-50%); white-space: nowrap; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .sun.moon { background: #fff8ea; box-shadow: 0 0 0 9px rgba(255, 248, 234, .14), 0 0 34px 6px rgba(255, 236, 200, .3); }
+    .clock { position: absolute; margin-top: -56px; transform: translateX(-50%); white-space: nowrap; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* 밤(저녁 8시~아침 7시): 로그인 화면과 이어지는 밤하늘 */
+    .sky.night { color: #ffffff; background:
+      radial-gradient(1.4px 1.4px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 27% 9%, #cbd5f5, transparent), radial-gradient(1px 1px at 38% 47%, #fff, transparent), radial-gradient(1.6px 1.6px at 52% 18%, #ffe3c2, transparent), radial-gradient(1px 1px at 61% 38%, #cbd5f5, transparent), radial-gradient(1.4px 1.4px at 71% 24%, #fff, transparent), radial-gradient(1px 1px at 79% 52%, #fff, transparent), radial-gradient(1.4px 1.4px at 88% 33%, #ffe3c2, transparent), radial-gradient(1px 1px at 95% 17%, #cbd5f5, transparent), radial-gradient(1px 1px at 6% 56%, #cbd5f5, transparent),
+      radial-gradient(75% 52% at 50% 100%, rgba(234, 88, 12, .62) 0%, rgba(150, 60, 30, .3) 42%, rgba(15, 23, 60, 0) 74%), linear-gradient(180deg, #060a1c 0%, #0d1540 60%, #1a2258 100%); }
+    .night .brand text { fill: #ffffff; }
+    .night .brand :is(path, polygon) { fill: #fb923c; }
+    .night .hero p { color: #d5dcef; }
+    .night .lang-switch { border-color: rgba(255, 255, 255, .5); }
+    .night .lang-switch button { color: #ffffff; }
+    .night .lang-switch button.active { background: #ffffff; color: var(--navy); }
+    .night .horizon path:first-child { stroke: #ffffff; }
 
     /* 땅: 분석 플랫폼과 보안 */
     .ground { position: relative; margin-top: -2px; padding: 4px var(--pad) 40px; background: var(--navy); color: #ffffff; }
@@ -305,7 +317,7 @@
         idField.setAttribute('aria-label', idField.placeholder);
       }
 
-      // 해의 자리: 서울 시각 7시에 왼쪽 지평선에서 떠서 20시에 오른쪽으로 집니다. 밤에는 달로 바뀝니다.
+      // 해의 자리: 서울 시각 7시에 왼쪽 지평선에서 떠서 20시에 오른쪽으로 집니다. 밤에는 달과 밤하늘로 바뀝니다.
       const sun = document.getElementById('sun');
       const clock = document.getElementById('clock');
       function drawSun() {
@@ -316,6 +328,7 @@
         const y = ((1 - t) * (1 - t) * 214 - 72 * t * (1 - t) + t * t * 214) / 3;
         [sun, clock].forEach((el) => { el.style.left = `${t * 100}%`; el.style.top = `${y}%`; });
         sun.classList.toggle('moon', night);
+        document.querySelector('.sky').classList.toggle('night', night);
         const time = `${hh}:${String(mm).padStart(2, '0')}`;
         clock.textContent = currentLang === 'ko' ? `서울 ${time}` : `Seoul ${time}`;
       }
