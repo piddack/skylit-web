@@ -39,7 +39,7 @@
     /* 땅: 분석 플랫폼과 보안 */
     .ground { position: relative; margin-top: -2px; padding: 4px var(--pad) 40px; background: var(--navy); color: #ffffff; }
     .ground h2, .paper h2 { font: 600 26px/1.45 'Hahmlet', 'Noto Serif KR', serif; letter-spacing: -.01em; }
-    .ground .lead { margin-top: 4px; font-size: 14px; color: #c3cce4; }
+    .ground .lead { max-width: 400px; margin-top: 4px; font-size: 14px; color: #c3cce4; }
     .apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 24px; border-radius: 12px; background: #1a2b54; }
     .app { display: flex; flex-direction: column; align-items: flex-start; padding: 20px 22px 10px; }
     .app + .app { border-left: 1px solid rgba(255, 255, 255, .13); }
@@ -61,7 +61,7 @@
     /* 회사 소개 */
     .paper { padding: 60px var(--pad) 64px; }
     .paper section + section { margin-top: 56px; }
-    .paper .lead { margin-top: 4px; font-size: 14px; color: var(--sub); }
+    .paper .lead { max-width: 400px; margin-top: 4px; font-size: 14px; color: var(--sub); }
     .rows { margin-top: 20px; border-top: 2px solid var(--navy); }
     .rows > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px 32px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
     .rows h3, .rows dt { font-size: 15.5px; font-weight: 600; line-height: 1.6; }
@@ -176,7 +176,7 @@
   <div class="ground">
     <section id="platforms">
       <h2 data-ko="분석 플랫폼" data-en="Analytics platforms">분석 플랫폼</h2>
-      <p class="lead" data-ko="시장 데이터 대시보드와&lt;br /&gt;AI 기반 종목·시황 리포트입니다." data-en="Market data dashboards and&lt;br /&gt;AI-driven equity and macro reports.">시장 데이터 대시보드와<br />AI 기반 종목·시황 리포트입니다.</p>
+      <p class="lead" data-ko="국내외 시장 흐름을 한눈에 보여주는 대시보드와 종목·시황을 깊이 있게 분석한 AI 리포트를 제공합니다." data-en="Dashboards that show global and Korean markets at a glance, with in-depth AI research reports.">국내외 시장 흐름을 한눈에 보여주는 대시보드와 종목·시황을 깊이 있게 분석한 AI 리포트를 제공합니다.</p>
       <div class="apps">
         <article class="app">
           <span class="when" data-ko="아침 8시, 저녁 7시" data-en="8 AM and 7 PM KST">아침 8시, 저녁 7시</span>
@@ -222,7 +222,7 @@
   <main class="paper">
     <section id="business">
       <h2 data-ko="주요 사업 영역" data-en="Core business areas">주요 사업 영역</h2>
-      <p class="lead" data-ko="스카이릿이 집중하는 핵심은&lt;br /&gt;지속 가능한 운용 및 분석 역량입니다." data-en="At the core of SKYLIT is sustainable&lt;br /&gt;investment management and analytical capability.">스카이릿이 집중하는 핵심은<br />지속 가능한 운용 및 분석 역량입니다.</p>
+      <p class="lead" data-ko="데이터로 시장을 읽고 원칙으로 위험을 관리하며, 지속 가능한 자산 운용과 분석 역량에 집중합니다." data-en="We read markets through data, manage risk by principle and focus on sustainable investing.">데이터로 시장을 읽고 원칙으로 위험을 관리하며, 지속 가능한 자산 운용과 분석 역량에 집중합니다.</p>
       <div class="rows">
         <div><h3 data-ko="법인 자산 운용 컨설팅" data-en="Corporate Asset Management Consulting">법인 자산 운용 컨설팅</h3><p data-ko="중장기 자본 성장과 안정적인 현금흐름 창출을 목표로 법인의 재무 환경에 최적화된 자산배분 전략과 포트폴리오를 자문합니다." data-en="Advises on tailored asset allocation strategies and portfolios aligned with each corporation's financial objectives to achieve sustainable capital growth and stable cash flow.">중장기 자본 성장과 안정적인 현금흐름 창출을 목표로 법인의 재무 환경에 최적화된 자산배분 전략과 포트폴리오를 자문합니다.</p></div>
         <div><h3 data-ko="데이터 기반 시장 분석" data-en="Data-Driven Market Analytics">데이터 기반 시장 분석</h3><p data-ko="시장 데이터 분석과 자동화된 모니터링 시스템을 통해 객관적이고 일관된 의사결정 체계를 고도화합니다." data-en="Enhances objective and consistent investment decision-making through market data analytics and automated monitoring systems.">시장 데이터 분석과 자동화된 모니터링 시스템을 통해 객관적이고 일관된 의사결정 체계를 고도화합니다.</p></div>
