@@ -38,12 +38,13 @@
 
     /* 땅: 분석 플랫폼과 보안 */
     .ground { position: relative; margin-top: -2px; padding: 4px var(--pad) 40px; background: var(--navy); color: #ffffff; }
-    .ground h2, .paper h2 { font: 600 21px/1.5 'Hahmlet', 'Noto Serif KR', serif; letter-spacing: -.01em; }
+    .ground h2, .paper h2 { font: 600 26px/1.45 'Hahmlet', 'Noto Serif KR', serif; letter-spacing: -.01em; }
     .ground .lead { margin-top: 4px; font-size: 14px; color: #c3cce4; }
-    .apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 26px; }
-    .app { display: flex; flex-direction: column; align-items: flex-start; }
-    .app .when { font-size: 13px; color: var(--glow); }
-    .app h3 { font-size: 16.5px; font-weight: 600; line-height: 1.5; }
+    .apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 24px; border-radius: 12px; background: #1a2b54; }
+    .app { display: flex; flex-direction: column; align-items: flex-start; padding: 20px 22px 10px; }
+    .app + .app { border-left: 1px solid rgba(255, 255, 255, .13); }
+    .app .when { order: -1; font-size: 12.5px; color: var(--glow); }
+    .app h3 { font-size: 15.5px; font-weight: 600; line-height: 1.55; }
     .app p { flex: 1; margin-top: 6px; font-size: 13px; line-height: 1.75; color: #c3cce4; }
     .open-link-btn { min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; color: #ffffff; font: 600 13.5px 'IBM Plex Sans KR', 'Noto Sans KR', sans-serif; text-decoration: underline; text-decoration-color: var(--or); text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
     .open-link-btn:hover { color: var(--glow); }
@@ -67,7 +68,7 @@
     .rows dd { font-weight: 500; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 20px var(--pad); border-top: 1px solid var(--line); font-size: 12.5px; color: var(--sub); }
 
-    @media (max-width: 900px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 900px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .app:nth-child(3) { border-left: 0; } .app:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, .13); } }
     @media (max-width: 680px) {
       :root { --pad: 20px; }
       .sky { min-height: 0; padding-bottom: 262px; }
@@ -77,9 +78,11 @@
       .nav-menu a { padding: 10px 0; }
       .hero { padding-top: 20px; }
       .horizon { height: 230px; }
-      .apps { grid-template-columns: 1fr; gap: 0; margin-top: 14px; }
-      .app { padding: 16px 0 8px; border-top: 1px solid rgba(255, 255, 255, .16); }
-      .guard { margin-top: 12px; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+      .ground h2, .paper h2 { font-size: 24px; }
+      .apps { grid-template-columns: 1fr; margin-top: 18px; }
+      .app { padding: 15px 16px 6px; }
+      .app + .app { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .13); }
+      .guard { margin-top: 26px; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
       .guard .live { grid-column: 2; }
       .guard .infra { grid-column: 2; }
       .paper { padding-top: 44px; padding-bottom: 48px; }
@@ -175,25 +178,25 @@
       <div class="apps">
         <article class="app">
           <span class="when" data-ko="아침 8시, 저녁 7시" data-en="8 AM and 7 PM KST">아침 8시, 저녁 7시</span>
-          <h3>Skylit Daily Dashboard</h3>
+          <h3 data-ko="Skylit 데일리" data-en="Skylit Daily Dashboard">Skylit 데일리</h3>
           <p data-ko="아침 8시에는 밤사이 미국 증시·금리·환율·투자심리를, 저녁 7시에는 국내 마감·외국인 수급·아시아 증시·미국 선물을 한 장으로 정리해 하루 두 번 시장 흐름과 대응 포인트를 짚어보는 데일리 대시보드입니다." data-en="Twice a day on one page: at 8:00 AM KST, overnight U.S. markets, rates, FX and sentiment; at 7:00 PM KST, the Korean close, foreign flows, Asian markets and U.S. futures, with key watch points.">아침 8시에는 밤사이 미국 증시·금리·환율·투자심리를, 저녁 7시에는 국내 마감·외국인 수급·아시아 증시·미국 선물을 한 장으로 정리해 하루 두 번 시장 흐름과 대응 포인트를 짚어보는 데일리 대시보드입니다.</p>
           <button type="button" class="open-link-btn" data-key="dashboard" data-title="Skylit Daily Dashboard"><span data-ko="대시보드 보기 ↗" data-en="View Dashboard ↗">대시보드 보기 ↗</span></button>
         </article>
         <article class="app">
           <span class="when" data-ko="장중 언제든" data-en="Any time">장중 언제든</span>
-          <h3>Skylit Quant Lab</h3>
+          <h3 data-ko="Skylit 퀀트랩" data-en="Skylit Quant Lab">Skylit 퀀트랩</h3>
           <p data-ko="실시간 시장 지표, 기술적 변동성 분석 및 주요 종목 스크리닝을 지원하는 스카이릿 자체 인텔리전스 시스템입니다." data-en="Skylit's proprietary intelligence system supporting real-time market indicators, technical volatility analysis, and key stock screening.">실시간 시장 지표, 기술적 변동성 분석 및 주요 종목 스크리닝을 지원하는 스카이릿 자체 인텔리전스 시스템입니다.</p>
           <button type="button" class="open-link-btn" data-key="intelligence" data-title="Skylit Quant Lab"><span data-ko="플랫폼 접속하기 ↗" data-en="Access Platform ↗">플랫폼 접속하기 ↗</span></button>
         </article>
         <article class="app">
           <span class="when" data-ko="종목을 깊이 볼 때" data-en="For a closer look at a stock">종목을 깊이 볼 때</span>
-          <h3>Skylit Signal</h3>
+          <h3 data-ko="Skylit 시그널" data-en="Skylit Signal">Skylit 시그널</h3>
           <p data-ko="글로벌 매크로 동향, 기업 실적 및 주요 시장 이슈를 AI 파이프라인으로 요약·분석하는 리서치 리포트 포털입니다." data-en="A research report portal summarizing and analyzing global macro trends, corporate earnings, and key market issues through an AI pipeline.">글로벌 매크로 동향, 기업 실적 및 주요 시장 이슈를 AI 파이프라인으로 요약·분석하는 리서치 리포트 포털입니다.</p>
           <button type="button" class="open-link-btn" data-key="report" data-title="Skylit Signal"><span data-ko="리포트 열람하기 ↗" data-en="View Report ↗">리포트 열람하기 ↗</span></button>
         </article>
         <article class="app">
           <span class="when" data-ko="매주 금요일" data-en="Every Friday">매주 금요일</span>
-          <h3>Skylit Tax &amp; Pension Solution</h3>
+          <h3 data-ko="Skylit 절세·연금 솔루션" data-en="Skylit Tax &amp; Pension Solution">Skylit 절세·연금 솔루션</h3>
           <p data-ko="ISA·연금저축·IRP·일반계좌별로 돈이 몰리는 ETF와 월배당 분배율·총수익 순위, 특별분배 동향을 매주 금요일 정리해 계좌별로 어디에 무엇을 담을지 제안합니다." data-en="Weekly every Friday: ETFs drawing money in ISA, pension, IRP and taxable accounts, monthly-dividend yield and total-return rankings, and special distributions, with picks for each account.">ISA·연금저축·IRP·일반계좌별로 돈이 몰리는 ETF와 월배당 분배율·총수익 순위, 특별분배 동향을 매주 금요일 정리해 계좌별로 어디에 무엇을 담을지 제안합니다.</p>
           <button type="button" class="open-link-btn" data-key="pension" data-title="Skylit Tax &amp; Pension Solution"><span data-ko="솔루션 보기 ↗" data-en="View Solution ↗">솔루션 보기 ↗</span></button>
         </article>
